@@ -4,56 +4,355 @@
    index.html y app.js; solo falta darles diseño.
    ========================================================= */
 
+/* ---------- Variables ---------- */
+:root {
+   --oro: #D4A017;
+   --oro-claro: #F5E3A1;
+   --oro-oscuro: #A67C00;
+   --crema: #FFF9EC;
+   --cafe: #3B2F1E;
+   --cafe-suave: #6B5A3A;
+   --borde: #E6D5A0;
+   --blanco: #FFFFFF;
+   --rojo: #B3261E;
+   --rojo-oscuro: #8C1D18;
+}
+
 /* ---------- Página ---------- */
-body {}
-header {}
-header h1 {}
-main {}
-section {}
-section h2 {}
+html {
+   font-size: 16px;
+   padding: 0;
+   margin: 0;
+   height: 100%;
+}
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+   font-family: 'Inter', sans-serif;
+   background-color: #f5f5f5;
+   color: var(--cafe);
+   min-height: 100vh;
+   margin: 0;
+   display: flow-root;
+}
+
+h1,
+h2,
+h3 {
+   font-family: 'Nunito', sans-serif;
+}
+
+header {
+   background-color: #D4A017;
+   margin: 0;
+}
+
+header h1 {
+   margin: 0;
+   padding: 16px 20px;
+   color: var(--cafe);
+   font-size: 1.6rem;
+}
+
+main {
+   padding: 20px;
+   margin: 0;
+   max-width: 1100px;
+   margin-inline: auto;
+}
+
+section {
+   background-color: #F5E3A1;
+   margin: 0;
+   padding: 20px 20px;
+   margin-bottom: 10px;
+   border-radius: 10px;
+}
+
+section h2 {
+   margin: 0 0 16px;
+   color: var(--cafe);
+   font-size: 1.4rem;
+   border-bottom: 2px solid var(--oro);
+   padding-bottom: 8px;
+}
 
 /* ---------- Formularios (animales y adopciones) ---------- */
-.formulario {}
-.formulario h3 {}
-.campo {}               /* cada label + input / select / textarea */
-label {}
-input {}
-select {}
-textarea {}
-.form-buttons {}        /* contenedor de los botones del formulario */
-button {}
+.formulario {
+   background-color: var(--blanco);
+   border: 1px solid var(--borde);
+   border-radius: 12px;
+   padding: 16px 18px;
+   margin-bottom: 16px;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+   gap: 12px 16px;
+}
+
+.formulario h3 {
+   grid-column: 1 / -1;
+   margin: 0;
+   color: var(--oro-oscuro);
+   font-size: 1.1rem;
+}
+
+.campo {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.campo:has(textarea) {
+   grid-column: 1 / -1;
+}
+
+label {
+   font-size: 0.85rem;
+   font-weight: 500;
+   color: var(--cafe-suave);
+}
+
+input,
+select,
+textarea {
+   font-family: inherit;
+   font-size: 0.95rem;
+   color: var(--cafe);
+   background-color: #FFFDF6;
+   border: 1px solid var(--borde);
+   border-radius: 8px;
+   padding: 8px 10px;
+   width: 100%;
+   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+   outline: none;
+   border-color: var(--oro);
+   box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.25);
+}
+
+textarea {
+   min-height: 80px;
+   resize: vertical;
+}
+
+.form-buttons {
+   grid-column: 1 / -1;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin-top: 4px;
+}
+
+button {
+   font-family: inherit;
+   font-size: 0.95rem;
+   font-weight: 600;
+   background-color: var(--oro);
+   color: var(--cafe);
+   border: 1px solid var(--oro);
+   border-radius: 8px;
+   padding: 9px 18px;
+   cursor: pointer;
+   transition: background-color 0.15s, transform 0.1s;
+}
+
+button:hover {
+   background-color: var(--oro-oscuro);
+   border-color: var(--oro-oscuro);
+   color: var(--blanco);
+}
+
+button:active {
+   transform: scale(0.98);
+}
+
+button:focus-visible {
+   outline: 3px solid rgba(212, 160, 23, 0.45);
+   outline-offset: 2px;
+}
+
+button[type="reset"],
+button.secundario {
+   background-color: transparent;
+   color: var(--oro-oscuro);
+   border: 1px solid var(--oro);
+}
+
+button[type="reset"]:hover,
+button.secundario:hover {
+   background-color: var(--oro-claro);
+   color: var(--cafe);
+}
 
 /* ---------- Filtros de la consulta dinámica ---------- */
-.filtros {}
-.filtros h3 {}
+.filtros {
+   background-color: var(--blanco);
+   border: 1px solid var(--borde);
+   border-radius: 12px;
+   padding: 16px 18px;
+   margin-bottom: 16px;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+   gap: 12px 16px;
+}
+
+.filtros h3 {
+   grid-column: 1 / -1;
+   margin: 0;
+   color: var(--oro-oscuro);
+   font-size: 1.1rem;
+}
 
 /* ---------- Listas de tarjetas (las crea app.js) ---------- */
-.lista {}               /* contenedor de #animales y de #adopciones */
-.vacio {}               /* mensaje cuando no hay resultados */
+.lista {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+   gap: 14px;
+}
 
-.animal {}              /* tarjeta de un animal */
-.adopcion {}            /* tarjeta de una adopción */
-.animal h3, .adopcion h3 {}
-.animal p, .adopcion p {}
-.card-buttons {}        /* botones dentro de cada tarjeta */
-.card-buttons button {}
-.card-buttons .delete {}   /* botón rojo: Eliminar / Cancelar */
+.vacio {
+   grid-column: 1 / -1;
+   text-align: center;
+   color: var(--cafe-suave);
+   background-color: var(--crema);
+   border: 1px dashed var(--oro);
+   border-radius: 12px;
+   padding: 24px;
+}
 
-/* ---------- Etiqueta de estado (span.estado + nombre del estado) ----------
-   Animales:   DISPONIBLE, RESERVADO, ADOPTADO, EN-TRATAMIENTO,
-               CUARENTENA, OBSERVACION, FALLECIDO
-   Adopciones: SOLICITADA, APROBADA, RECHAZADA, CANCELADA, ENTREGADA
-   ------------------------------------------------------------------------ */
-.estado {}
-.DISPONIBLE {}
-.RESERVADO {}
-.ADOPTADO {}
-.EN-TRATAMIENTO {}
-.CUARENTENA {}
-.OBSERVACION {}
-.FALLECIDO {}
-.SOLICITADA {}
-.APROBADA {}
-.RECHAZADA {}
-.CANCELADA {}
-.ENTREGADA {}
+.animal,
+.adopcion {
+   background-color: var(--blanco);
+   border: 1px solid var(--borde);
+   border-radius: 12px;
+   padding: 14px 16px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   transition: border-color 0.15s, transform 0.15s;
+}
+
+.animal:hover,
+.adopcion:hover {
+   border-color: var(--oro);
+   transform: translateY(-2px);
+}
+
+.animal h3,
+.adopcion h3 {
+   margin: 0 0 4px;
+   font-size: 1.1rem;
+   color: var(--cafe);
+}
+
+.animal p,
+.adopcion p {
+   margin: 0;
+   font-size: 0.9rem;
+   color: var(--cafe-suave);
+}
+
+.card-buttons {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-top: 10px;
+}
+
+.card-buttons button {
+   font-size: 0.85rem;
+   padding: 6px 12px;
+}
+
+.card-buttons .delete {
+   background-color: var(--rojo);
+   border-color: var(--rojo);
+   color: var(--blanco);
+}
+
+.card-buttons .delete:hover {
+   background-color: var(--rojo-oscuro);
+   border-color: var(--rojo-oscuro);
+}
+
+/* ---------- Etiqueta de estado ---------- */
+.estado {
+   display: inline-block;
+   align-self: flex-start;
+   font-size: 0.75rem;
+   font-weight: 600;
+   letter-spacing: 0.03em;
+   padding: 3px 10px;
+   border-radius: 8px;
+   background-color: #ECE8DD;
+   color: #5A5340;
+}
+
+/* Animales */
+.DISPONIBLE {
+   background-color: #E3F1DC;
+   color: #27500A;
+}
+
+.RESERVADO {
+   background-color: var(--oro-claro);
+   color: #6B4E00;
+}
+
+.ADOPTADO {
+   background-color: #ECE8DD;
+   color: #5A5340;
+}
+
+.EN-TRATAMIENTO {
+   background-color: #FAECE7;
+   color: #712B13;
+}
+
+.CUARENTENA {
+   background-color: #FAEEDA;
+   color: #633806;
+}
+
+.OBSERVACION {
+   background-color: #E6F1FB;
+   color: #0C447C;
+}
+
+.FALLECIDO {
+   background-color: #D3D1C7;
+   color: #2C2C2A;
+}
+
+/* Adopciones */
+.SOLICITADA {
+   background-color: var(--oro-claro);
+   color: #6B4E00;
+}
+
+.APROBADA {
+   background-color: #E3F1DC;
+   color: #27500A;
+}
+
+.RECHAZADA {
+   background-color: #FCEBEB;
+   color: #791F1F;
+}
+
+.CANCELADA {
+   background-color: #ECE8DD;
+   color: #5A5340;
+}
+
+.ENTREGADA {
+   background-color: #E1F5EE;
+   color: #085041;
+}
