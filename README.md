@@ -1,3 +1,19 @@
+# TODO
+
+## APIS
+### GET
+- [x] Catalogos
+- [x] Animales (consulta dinamica)
+- [x] Animales (por id)
+- [x] Adopciones
+- [ ] Catalogos (para los select de los formularios)
+### PUT
+- [x] Animales (por id)
+- [ ] Adopcopnes (por id) 
+### POST
+- [x] Animales
+- [ ] Adopciones
+
 ## Clonar el repositorio
 ```bash
 git clone https://github.com/Rival2j/ProyeSix
