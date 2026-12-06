@@ -1,5 +1,6 @@
 const express = require('express');
 const { sql, poolPromise } = require('./db');
+const { pool } = require('mssql');
 
 const app = express();
 app.use(express.json());
@@ -51,7 +52,34 @@ app.put('/animales/:id', async (req, res) => {
   } catch (err) { manejarError(res, err, MSG_ANIMAL); }
 });
 
+// api get (adopciones)
+app.get('/adopciones', async(req,res)=>{
+  try{
+    const pool = await poolPromise;
+    const result =await pool.request().query(`
+    SELECT ad.idAdopcion, an.Nombre AS Animal, concat(ap.Nombre,' ',ap.ApellidoPaterno) AS Adoptante,
+    ad.FechaSolicitud AS FechaSol, ad.FechaResolucion AS FechaRes, ad.EstadoAdopcion, ad.Observaciones
+    FROM Adopciones ad
+    JOIN Animales an ON an.IdAnimal = ad.IdAnimal
+    JOIN Adoptantes ap ON ap.IdAdoptante = ad.IdAdoptante
+    ORDER BY ad.idAdopcion DESC`);
+    res.json({datos: result.recordset});
+  }catch (err){ manejarError(res,err)}
+});
+
+// api get (animales por id)
+app.get('/animales/:id', async(req,res) => {
+  try{
+    const pool = await poolPromise;
+    const result = await pool.request().input('Id',sql.Int, req.params.id).query(`
+    SELECT *
+    FROM Animales
+    WHERE IdAnimal = @Id`);
+    if ( result.recordset === 0) return res.status(404).json({mensaje: 'Animal no encontrado'});
+      res.json(result.recordset[0])
+  }catch(err){manejarError(res,err,MSG_ANIMAL);}
+});
+
 // Servidor
 const PUERTO = process.env.PORT || 3001;
 app.listen(PUERTO, () => console.log('Servidor en http://localhost:' + PUERTO));
-
