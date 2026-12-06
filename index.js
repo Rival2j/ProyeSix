@@ -1,6 +1,5 @@
 const express = require('express');
 const { sql, poolPromise } = require('./db');
-const { pool } = require('mssql');
 
 const app = express();
 app.use(express.json());
@@ -16,6 +15,21 @@ function manejarError(res, err, msgFK) {
   res.status(status).json({ mensaje });
 }
 const MSG_ANIMAL = 'Datos inválidos: la raza o la jaula no corresponde a la especie, o un valor incumple una regla.'; // error al actualizar o insertar
+
+async function paramsAnimal(r,b){
+  return r
+  .input('Nombre',sql.VarChar(40), b.nombre)
+  .input('IdEspecie', sql.TinyInt,b.especie)
+  .input('IdRaza', sql.Int, b.raza || null)
+  .input('IdJaula',sql.Int, b.jaula || null)
+  .input('Sexo',sql.Char(1), b.sexo)
+  .input('FechaNacimiento', sql.Date, b.fechaNacimiento || null)
+  .input('PesoKg',sql.Decimal(5,2),b.pesoKg || null)
+  .input('Tamano', sql.VarChar(10), b.tamano || null)
+  .input('Color', sql.VarChar(40), b.color || null)
+  .input('Estado',sql.VarChar(18),b.estado || 'DISPONIBLE')
+  .input('Observaciones',sql.VarChar(500), b.observaciones || null);
+}
 
 // ---------- BAJA (DELETE) ----------
 app.delete('/animales/:id', async (req, res) => {
@@ -56,9 +70,9 @@ app.put('/animales/:id', async (req, res) => {
 app.get('/adopciones', async(req,res)=>{
   try{
     const pool = await poolPromise;
-    const result =await pool.request().query(`
-    SELECT ad.idAdopcion, an.Nombre AS Animal, concat(ap.Nombre,' ',ap.ApellidoPaterno) AS Adoptante,
-    ad.FechaSolicitud AS FechaSol, ad.FechaResolucion AS FechaRes, ad.EstadoAdopcion, ad.Observaciones
+    const result = await pool.request().query(`
+    SELECT ad.IdAdopcion, an.Nombre AS Animal, concat(ap.Nombre,' ',ap.ApellidoPaterno) AS Adoptante,
+    ad.FechaSolicitud, ad.FechaResolucion, ad.EstadoAdopcion, ad.Observaciones
     FROM Adopciones ad
     JOIN Animales an ON an.IdAnimal = ad.IdAnimal
     JOIN Adoptantes ap ON ap.IdAdoptante = ad.IdAdoptante
@@ -75,9 +89,33 @@ app.get('/animales/:id', async(req,res) => {
     SELECT *
     FROM Animales
     WHERE IdAnimal = @Id`);
-    if ( result.recordset === 0) return res.status(404).json({mensaje: 'Animal no encontrado'});
+    if ( result.recordset.length === 0) return res.status(404).json({mensaje: 'Animal no encontrado'});
       res.json(result.recordset[0])
   }catch(err){manejarError(res,err,MSG_ANIMAL);}
+});
+
+// api get (parametrizada)
+app.get('/animales', async(req,res) => {
+  try{
+    const {nombre,especie,sexo,estado,jaula} = req.query;
+    const r = (await poolPromise).request();
+    let where = '' // para concatenar los filtros/parametros 
+    if (nombre) { where += ' AND a.nombre like @nombre'; r.input('nombre',sql.VarChar(40), `%${nombre}%`);}
+    if (especie) { where += ' AND a.IdEspecie = @especie'; r.input('especie', sql.TinyInt,parseInt(especie));}
+    if (sexo) { where += ' AND a.Sexo = @sexo'; r.input('sexo',sql.Char(1), sexo); }
+    if (estado) { where += ' And a.Estado = @estado'; r.input('estado',sql.VarChar(18), estado);}
+    if (jaula) { where += ' And a.IdJaula = @jaula'; r.input('jaula',sql.Int,parseInt(jaula));}
+
+    const result = await r.query(`
+    SELECT a.*, e.NombreEspecie, rz.NombreRaza, j.CodigoJaula 
+    FROM Animales a
+    JOIN Especies e ON e.IdEspecie = a.IdEspecie
+    LEFT Join Razas rz ON rz.IdRaza = a.IdRaza
+    LEFT Join Jaulas j ON j.IdJaula = a.IdJaula
+    WHERE 1=1 ${where} ORDER BY a.IdAnimal`); // LEFT JOIN para no dejar afuera los que no tengan jaula o raza 
+			  // where 1=1 (SIEMPRE TRUE) Para concatenar los parametros/condiciones
+    res.json({datos: result.recordset});
+  }catch(err){ manejarError(res,err);}
 });
 
 // Servidor
