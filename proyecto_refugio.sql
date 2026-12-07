@@ -162,3 +162,5 @@ INSERT INTO ConsultasVeterinarias (IdAnimal, IdVeterinario, FechaConsulta, Motiv
 GO
 
 -- agregar mas de ser necesario
+
+SELECT * FROM Animales

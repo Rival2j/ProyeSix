@@ -1,24 +1,31 @@
 /* =========================================================
-   BASE PARA ESTILOS - Refugio de Mascotas
-   Aquí van tus estilos. Los selectores ya existen en
-   index.html y app.js; solo falta darles diseño.
+   ESTILOS - Refugio de Mascotas 
+
    ========================================================= */
 
 /* ---------- Variables ---------- */
 :root {
-   --oro: #D4A017;
-   --oro-claro: #F5E3A1;
-   --oro-oscuro: #A67C00;
-   --crema: #FFF9EC;
-   --cafe: #3B2F1E;
-   --cafe-suave: #6B5A3A;
-   --borde: #E6D5A0;
+   --azul: #2F55D4;
+   --azul-oscuro: #1A2466;
+   --azul-cielo: #3AAEE8;
+   --azul-claro: #CFE6FF;
+   --amarillo: #FFD84D;
+   --naranja: #F5A623;
+   --naranja-oscuro: #D98510;
+   --crema: #FFF6D8;
+   --rojo: #E5322D;
+   --rojo-oscuro: #B8221E;
+   --verde: #7DBE4A;
+   --rosa: #F58AB5;
    --blanco: #FFFFFF;
-   --rojo: #B3261E;
-   --rojo-oscuro: #8C1D18;
+   --texto: #1A2466;
+   --texto-suave: #4A5598;
+   --borde: 3px solid var(--azul-oscuro);
+   --sombra: 4px 4px 0 var(--azul-oscuro);
+   --sombra-chica: 3px 3px 0 var(--azul-oscuro);
 }
 
-/* ---------- Página ---------- */
+/* ---------- Pagina ---------- */
 html {
    font-size: 16px;
    padding: 0;
@@ -32,8 +39,11 @@ html {
 
 body {
    font-family: 'Inter', sans-serif;
-   background-color: #f5f5f5;
-   color: var(--cafe);
+   background-color: var(--azul);
+   background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.18) 2px, transparent 2.5px);
+   background-size: 28px 28px;
+   color: var(--texto);
    min-height: 100vh;
    margin: 0;
    display: flow-root;
@@ -42,49 +52,60 @@ body {
 h1,
 h2,
 h3 {
-   font-family: 'Nunito', sans-serif;
+   font-family: 'Fredoka', sans-serif;
+   font-weight: 900;
 }
 
 header {
-   background-color: #D4A017;
+   background-color: var(--amarillo);
+   border-bottom: var(--borde);
+   box-shadow: 0 4px 0 var(--azul-oscuro);
    margin: 0;
 }
 
 header h1 {
    margin: 0;
    padding: 16px 20px;
-   color: var(--cafe);
-   font-size: 1.6rem;
+   color: var(--naranja);
+   font-size: 2rem;
+   letter-spacing: 0.02em;
+   text-transform: uppercase;
+   /* contorno oscuro para el efecto sticker */
+   -webkit-text-stroke: 2px var(--azul-oscuro);
+   paint-order: stroke fill;
+   text-shadow: 3px 3px 0 var(--azul-oscuro);
 }
 
 main {
-   padding: 20px;
+   padding: 24px 20px;
    margin: 0;
    max-width: 1100px;
    margin-inline: auto;
 }
 
 section {
-   background-color: #F5E3A1;
+   background-color: var(--crema);
+   border: var(--borde);
+   box-shadow: var(--sombra);
    margin: 0;
    padding: 20px 20px;
-   margin-bottom: 10px;
-   border-radius: 10px;
+   margin-bottom: 22px;
+   border-radius: 18px;
 }
 
 section h2 {
    margin: 0 0 16px;
-   color: var(--cafe);
-   font-size: 1.4rem;
-   border-bottom: 2px solid var(--oro);
+   color: var(--azul-oscuro);
+   font-size: 1.5rem;
+   border-bottom: 4px dashed var(--naranja);
    padding-bottom: 8px;
 }
 
 /* ---------- Formularios (animales y adopciones) ---------- */
 .formulario {
    background-color: var(--blanco);
-   border: 1px solid var(--borde);
-   border-radius: 12px;
+   border: var(--borde);
+   border-radius: 14px;
    padding: 16px 18px;
    margin-bottom: 16px;
    display: grid;
@@ -95,8 +116,8 @@ section h2 {
 .formulario h3 {
    grid-column: 1 / -1;
    margin: 0;
-   color: var(--oro-oscuro);
-   font-size: 1.1rem;
+   color: var(--azul);
+   font-size: 1.2rem;
 }
 
 .campo {
@@ -111,8 +132,8 @@ section h2 {
 
 label {
    font-size: 0.85rem;
-   font-weight: 500;
-   color: var(--cafe-suave);
+   font-weight: 700;
+   color: var(--texto-suave);
 }
 
 input,
@@ -120,21 +141,21 @@ select,
 textarea {
    font-family: inherit;
    font-size: 0.95rem;
-   color: var(--cafe);
-   background-color: #FFFDF6;
-   border: 1px solid var(--borde);
-   border-radius: 8px;
+   color: var(--texto);
+   background-color: #F4F8FF;
+   border: 2px solid var(--azul-oscuro);
+   border-radius: 10px;
    padding: 8px 10px;
    width: 100%;
-   transition: border-color 0.15s, box-shadow 0.15s;
+   transition: background-color 0.15s, box-shadow 0.15s;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
    outline: none;
-   border-color: var(--oro);
-   box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.25);
+   background-color: var(--blanco);
+   box-shadow: 3px 3px 0 var(--azul-cielo);
 }
 
 textarea {
@@ -146,56 +167,57 @@ textarea {
    grid-column: 1 / -1;
    display: flex;
    flex-wrap: wrap;
-   gap: 10px;
+   gap: 12px;
    margin-top: 4px;
 }
 
 button {
-   font-family: inherit;
+   font-family: 'Fredoka', sans-serif;
    font-size: 0.95rem;
-   font-weight: 600;
-   background-color: var(--oro);
-   color: var(--cafe);
-   border: 1px solid var(--oro);
-   border-radius: 8px;
-   padding: 9px 18px;
+   font-weight: 900;
+   background-color: var(--naranja);
+   color: var(--azul-oscuro);
+   border: 3px solid var(--azul-oscuro);
+   border-radius: 12px;
+   padding: 8px 18px;
    cursor: pointer;
-   transition: background-color 0.15s, transform 0.1s;
+   box-shadow: var(--sombra-chica);
+   transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
 }
 
 button:hover {
-   background-color: var(--oro-oscuro);
-   border-color: var(--oro-oscuro);
-   color: var(--blanco);
+   background-color: var(--amarillo);
+   transform: translate(-1px, -1px);
+   box-shadow: 4px 4px 0 var(--azul-oscuro);
 }
 
 button:active {
-   transform: scale(0.98);
+   transform: translate(3px, 3px);
+   box-shadow: 0 0 0 var(--azul-oscuro);
 }
 
 button:focus-visible {
-   outline: 3px solid rgba(212, 160, 23, 0.45);
-   outline-offset: 2px;
+   outline: 3px solid var(--azul-cielo);
+   outline-offset: 3px;
 }
 
 button[type="reset"],
 button.secundario {
-   background-color: transparent;
-   color: var(--oro-oscuro);
-   border: 1px solid var(--oro);
+   background-color: var(--blanco);
+   color: var(--azul);
 }
 
 button[type="reset"]:hover,
 button.secundario:hover {
-   background-color: var(--oro-claro);
-   color: var(--cafe);
+   background-color: var(--azul-claro);
+   color: var(--azul-oscuro);
 }
 
-/* ---------- Filtros de la consulta dinámica ---------- */
+/* ---------- Filtros de la consulta dinamica ---------- */
 .filtros {
-   background-color: var(--blanco);
-   border: 1px solid var(--borde);
-   border-radius: 12px;
+   background-color: var(--azul-claro);
+   border: var(--borde);
+   border-radius: 14px;
    padding: 16px 18px;
    margin-bottom: 16px;
    display: grid;
@@ -206,153 +228,162 @@ button.secundario:hover {
 .filtros h3 {
    grid-column: 1 / -1;
    margin: 0;
-   color: var(--oro-oscuro);
-   font-size: 1.1rem;
+   color: var(--azul);
+   font-size: 1.2rem;
 }
 
 /* ---------- Listas de tarjetas (las crea app.js) ---------- */
 .lista {
    display: grid;
    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-   gap: 14px;
+   gap: 18px;
 }
 
 .vacio {
    grid-column: 1 / -1;
    text-align: center;
-   color: var(--cafe-suave);
-   background-color: var(--crema);
-   border: 1px dashed var(--oro);
-   border-radius: 12px;
+   font-weight: 700;
+   color: var(--texto-suave);
+   background-color: var(--blanco);
+   border: 3px dashed var(--azul);
+   border-radius: 14px;
    padding: 24px;
 }
 
 .animal,
 .adopcion {
    background-color: var(--blanco);
-   border: 1px solid var(--borde);
-   border-radius: 12px;
+   border: var(--borde);
+   border-radius: 16px;
    padding: 14px 16px;
    display: flex;
    flex-direction: column;
    gap: 4px;
-   transition: border-color 0.15s, transform 0.15s;
+   box-shadow: var(--sombra);
+   transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.animal:hover,
-.adopcion:hover {
-   border-color: var(--oro);
-   transform: translateY(-2px);
+.animal:nth-child(odd):hover,
+.adopcion:nth-child(odd):hover {
+   transform: rotate(-1.2deg) translateY(-3px);
+   box-shadow: 6px 6px 0 var(--azul-oscuro);
+}
+
+.animal:nth-child(even):hover,
+.adopcion:nth-child(even):hover {
+   transform: rotate(1.2deg) translateY(-3px);
+   box-shadow: 6px 6px 0 var(--azul-oscuro);
 }
 
 .animal h3,
 .adopcion h3 {
    margin: 0 0 4px;
-   font-size: 1.1rem;
-   color: var(--cafe);
+   font-size: 1.2rem;
+   color: var(--azul-oscuro);
 }
 
 .animal p,
 .adopcion p {
    margin: 0;
    font-size: 0.9rem;
-   color: var(--cafe-suave);
+   color: var(--texto-suave);
 }
 
 .card-buttons {
    display: flex;
    flex-wrap: wrap;
-   gap: 8px;
+   gap: 10px;
    margin-top: 10px;
 }
 
 .card-buttons button {
    font-size: 0.85rem;
-   padding: 6px 12px;
+   padding: 5px 12px;
 }
 
 .card-buttons .delete {
    background-color: var(--rojo);
-   border-color: var(--rojo);
    color: var(--blanco);
 }
 
 .card-buttons .delete:hover {
    background-color: var(--rojo-oscuro);
-   border-color: var(--rojo-oscuro);
+   color: var(--blanco);
 }
 
-/* ---------- Etiqueta de estado ---------- */
+/* ---------- Etiqueta de estado (tipo sticker) ---------- */
 .estado {
    display: inline-block;
    align-self: flex-start;
+   font-family: 'Fredoka', sans-serif;
    font-size: 0.75rem;
-   font-weight: 600;
-   letter-spacing: 0.03em;
-   padding: 3px 10px;
-   border-radius: 8px;
-   background-color: #ECE8DD;
-   color: #5A5340;
+   font-weight: 900;
+   letter-spacing: 0.04em;
+   padding: 3px 12px;
+   border-radius: 999px;
+   border: 2px solid var(--azul-oscuro);
+   background-color: #E4E7F2;
+   color: var(--azul-oscuro);
 }
 
 /* Animales */
 .DISPONIBLE {
-   background-color: #E3F1DC;
-   color: #27500A;
+   background-color: #B9E88A;
+   color: #1F4D0A;
 }
 
 .RESERVADO {
-   background-color: var(--oro-claro);
-   color: #6B4E00;
+   background-color: var(--amarillo);
+   color: #5A4000;
 }
 
 .ADOPTADO {
-   background-color: #ECE8DD;
-   color: #5A5340;
+   background-color: #9FD6F7;
+   color: #0B3C5D;
 }
 
 .EN-TRATAMIENTO {
-   background-color: #FAECE7;
-   color: #712B13;
+   background-color: var(--rosa);
+   color: #6B1139;
 }
 
 .CUARENTENA {
-   background-color: #FAEEDA;
-   color: #633806;
+   background-color: #FFC078;
+   color: #6B3300;
 }
 
 .OBSERVACION {
-   background-color: #E6F1FB;
-   color: #0C447C;
+   background-color: #D6C8FF;
+   color: #3A2A7A;
 }
 
 .FALLECIDO {
-   background-color: #D3D1C7;
-   color: #2C2C2A;
+   background-color: #C9CCD6;
+   color: #2C2F3B;
 }
 
 /* Adopciones */
 .SOLICITADA {
-   background-color: var(--oro-claro);
-   color: #6B4E00;
+   background-color: var(--amarillo);
+   color: #5A4000;
 }
 
 .APROBADA {
-   background-color: #E3F1DC;
-   color: #27500A;
+   background-color: #B9E88A;
+   color: #1F4D0A;
 }
 
 .RECHAZADA {
-   background-color: #FCEBEB;
-   color: #791F1F;
+   background-color: #FF9A94;
+   color: #6B0F0B;
 }
 
 .CANCELADA {
-   background-color: #ECE8DD;
-   color: #5A5340;
+   background-color: #C9CCD6;
+   color: #2C2F3B;
 }
 
 .ENTREGADA {
-   background-color: #E1F5EE;
-   color: #085041;
+   background-color: #9FD6F7;
+   color: #0B3C5D;
 }
