@@ -16,6 +16,18 @@ function manejarError(res, err, msgFK) {
 }
 const MSG_ANIMAL = 'Datos inválidos: la raza o la jaula no corresponde a la especie, o un valor incumple una regla.'; // error al actualizar o insertar
 
+app.get('/catalogos',async(req,res) => {
+  try{
+  const pool = await poolPromise;
+  const [e, r, j, a] = await Promise.all([
+  pool.request().query(`SELECT IdEspecie, NombreEspecie From Especies e ORDER BY IdEspecie`),
+  pool.request().query(`SELECT IdRaza, NombreRaza FROM Razas r ORDER BY IdRaza`),
+  pool.request().query(`SELECT IdJaula, CodigoJaula FROM Jaulas j ORDER BY IdJaula`),
+  pool.request().query(`SELECT IdAdoptante, CONCAT(Nombre,' ',ApellidoPaterno) AS NombreCompleto FROM Adoptantes ORDER BY Nombre`) ]);
+  res.json({especies: e.recordset, razas: r.recordset, jaulas: j.recordset, adoptantes: a.recordset });
+  }catch(err){ manejarError(res,err);}
+});
+
 async function paramsAnimal(r,b){
   return r
   .input('Nombre',sql.VarChar(40), b.nombre)
