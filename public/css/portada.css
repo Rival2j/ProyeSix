@@ -1,0 +1,60 @@
+body.portada {
+  margin: 0;
+  min-height: 100vh;
+  background: url("../img/portada.png") center / cover no-repeat;
+  overflow: hidden;
+}
+
+
+/* anula el max-width y padding que `main` tiene en estilos.css */
+.escena {
+  position: relative;
+  max-width: none;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---- animalitos ---- */
+
+animalito {
+    width: 100px;
+}
+
+.animalito {
+  position: absolute;
+  bottom: 5%;                    
+  width: clamp(90px, 14vw, 220px);
+  transform-origin: 50% 100%;     /* pivote en los pies */
+  animation: ladear 1.2s ease-in-out infinite;
+}
+.a1 { left: 20%; animation-duration: 2.4s;  }
+.a2 { left: 45%; animation-delay: -0.4s; animation-duration: 3.4s;  }
+.a3 { left: 68%; animation-delay: -0.8s; animation-duration: 2.4s; }
+
+@keyframes ladear {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+/* ---- boton ---- */
+.boton-entrar {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  width: clamp(220px, 24vw, 480px);
+  transform: translateX(-50%);
+  transition: transform 0.15s;
+}
+.boton-entrar img { display: block; width: 100%; }
+.boton-entrar:hover  { transform: translateX(-50%) scale(1.06) rotate(-2deg); }
+.boton-entrar:active { transform: translateX(-50%) scale(0.96); }
+.boton-entrar:focus-visible { outline: 4px solid #FFD84D; outline-offset: 6px; }
+

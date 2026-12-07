@@ -1,25 +1,29 @@
 /* =========================================================
-   ESTILOS - Refugio de Mascotas 
-
+   ESTILOS - Refugio de Mascotas (paleta de la portada)
+   Naranja y amarillo calidos + azul petroleo de la calle.
+   Mismos selectores que la base original.
    ========================================================= */
 
 /* ---------- Variables ---------- */
 :root {
-   --azul: #2F55D4;
-   --azul-oscuro: #1A2466;
-   --azul-cielo: #3AAEE8;
-   --azul-claro: #CFE6FF;
-   --amarillo: #FFD84D;
-   --naranja: #F5A623;
-   --naranja-oscuro: #D98510;
-   --crema: #FFF6D8;
-   --rojo: #E5322D;
-   --rojo-oscuro: #B8221E;
-   --verde: #7DBE4A;
-   --rosa: #F58AB5;
+   --naranja: #FF6B33;
+   --naranja-claro: #FF8C5A;
+   --rojo: #E54021;
+   --rojo-oscuro: #C8321A;
+   --rojo-hover: #A52814;
+   --amarillo: #FDE03A;
+   --amarillo-claro: #FDFD8A;
+   --crema: #FFEFD0;
+   --crema-suave: #FFFBF0;
+   --durazno: #FFC1AB;
+   --rosa: #FF9A9A;
+   --petroleo: #3A8DAA;
+   --petroleo-claro: #CFE7EE;
+   --pizarra: #5A7399;
+   --azul-oscuro: #1F4E79;
+   --texto: #1B3F66;
+   --texto-suave: #4A6485;
    --blanco: #FFFFFF;
-   --texto: #1A2466;
-   --texto-suave: #4A5598;
    --borde: 3px solid var(--azul-oscuro);
    --sombra: 4px 4px 0 var(--azul-oscuro);
    --sombra-chica: 3px 3px 0 var(--azul-oscuro);
@@ -38,10 +42,11 @@ html {
 }
 
 body {
-   font-family: 'Inter', sans-serif;
-   background-color: var(--azul);
+   font-family: 'Fredoka', sans-serif;
+   font-weight: 500;
+   background-color: var(--petroleo);
    background-image:
-      radial-gradient(circle, rgba(255, 255, 255, 0.18) 2px, transparent 2.5px);
+      radial-gradient(circle, rgba(255, 255, 255, 0.16) 2px, transparent 2.5px);
    background-size: 28px 28px;
    color: var(--texto);
    min-height: 100vh;
@@ -53,11 +58,11 @@ h1,
 h2,
 h3 {
    font-family: 'Fredoka', sans-serif;
-   font-weight: 900;
+   font-weight: 700;
 }
 
 header {
-   background-color: var(--amarillo);
+   background-color: var(--naranja);
    border-bottom: var(--borde);
    box-shadow: 0 4px 0 var(--azul-oscuro);
    margin: 0;
@@ -66,12 +71,12 @@ header {
 header h1 {
    margin: 0;
    padding: 16px 20px;
-   color: var(--naranja);
+   color: var(--rojo);
    font-size: 2rem;
-   letter-spacing: 0.02em;
+   letter-spacing: 0.03em;
    text-transform: uppercase;
-   /* contorno oscuro para el efecto sticker */
-   -webkit-text-stroke: 2px var(--azul-oscuro);
+   /* letras rojas con contorno amarillo, como el boton ENTRAR */
+   -webkit-text-stroke: 7px var(--amarillo-claro);
    paint-order: stroke fill;
    text-shadow: 3px 3px 0 var(--azul-oscuro);
 }
@@ -95,15 +100,15 @@ section {
 
 section h2 {
    margin: 0 0 16px;
-   color: var(--azul-oscuro);
-   font-size: 1.5rem;
+   color: var(--rojo-oscuro);
+   font-size: 1.6rem;
    border-bottom: 4px dashed var(--naranja);
    padding-bottom: 8px;
 }
 
 /* ---------- Formularios (animales y adopciones) ---------- */
 .formulario {
-   background-color: var(--blanco);
+   background-color: var(--crema-suave);
    border: var(--borde);
    border-radius: 14px;
    padding: 16px 18px;
@@ -116,8 +121,9 @@ section h2 {
 .formulario h3 {
    grid-column: 1 / -1;
    margin: 0;
-   color: var(--azul);
+   color: var(--naranja);
    font-size: 1.2rem;
+   -webkit-text-stroke: 0;
 }
 
 .campo {
@@ -142,7 +148,7 @@ textarea {
    font-family: inherit;
    font-size: 0.95rem;
    color: var(--texto);
-   background-color: #F4F8FF;
+   background-color: var(--blanco);
    border: 2px solid var(--azul-oscuro);
    border-radius: 10px;
    padding: 8px 10px;
@@ -154,8 +160,8 @@ input:focus,
 select:focus,
 textarea:focus {
    outline: none;
-   background-color: var(--blanco);
-   box-shadow: 3px 3px 0 var(--azul-cielo);
+   background-color: #FFFDE8;
+   box-shadow: 3px 3px 0 var(--naranja);
 }
 
 textarea {
@@ -174,8 +180,8 @@ textarea {
 button {
    font-family: 'Fredoka', sans-serif;
    font-size: 0.95rem;
-   font-weight: 900;
-   background-color: var(--naranja);
+   font-weight: 700;
+   background-color: var(--amarillo);
    color: var(--azul-oscuro);
    border: 3px solid var(--azul-oscuro);
    border-radius: 12px;
@@ -186,7 +192,7 @@ button {
 }
 
 button:hover {
-   background-color: var(--amarillo);
+   background-color: var(--naranja-claro);
    transform: translate(-1px, -1px);
    box-shadow: 4px 4px 0 var(--azul-oscuro);
 }
@@ -197,25 +203,26 @@ button:active {
 }
 
 button:focus-visible {
-   outline: 3px solid var(--azul-cielo);
+   outline: 3px solid var(--petroleo);
    outline-offset: 3px;
 }
 
 button[type="reset"],
 button.secundario {
    background-color: var(--blanco);
-   color: var(--azul);
+   color: var(--petroleo);
+   color: #1F6F8C;
 }
 
 button[type="reset"]:hover,
 button.secundario:hover {
-   background-color: var(--azul-claro);
+   background-color: var(--petroleo-claro);
    color: var(--azul-oscuro);
 }
 
 /* ---------- Filtros de la consulta dinamica ---------- */
 .filtros {
-   background-color: var(--azul-claro);
+   background-color: var(--petroleo-claro);
    border: var(--borde);
    border-radius: 14px;
    padding: 16px 18px;
@@ -228,7 +235,7 @@ button.secundario:hover {
 .filtros h3 {
    grid-column: 1 / -1;
    margin: 0;
-   color: var(--azul);
+   color: #1F6F8C;
    font-size: 1.2rem;
 }
 
@@ -244,15 +251,15 @@ button.secundario:hover {
    text-align: center;
    font-weight: 700;
    color: var(--texto-suave);
-   background-color: var(--blanco);
-   border: 3px dashed var(--azul);
+   background-color: var(--crema-suave);
+   border: 3px dashed var(--naranja);
    border-radius: 14px;
    padding: 24px;
 }
 
 .animal,
 .adopcion {
-   background-color: var(--blanco);
+   background-color: var(--crema-suave);
    border: var(--borde);
    border-radius: 16px;
    padding: 14px 16px;
@@ -278,8 +285,8 @@ button.secundario:hover {
 .animal h3,
 .adopcion h3 {
    margin: 0 0 4px;
-   font-size: 1.2rem;
-   color: var(--azul-oscuro);
+   font-size: 1.25rem;
+   color: var(--rojo-oscuro);
 }
 
 .animal p,
@@ -302,12 +309,12 @@ button.secundario:hover {
 }
 
 .card-buttons .delete {
-   background-color: var(--rojo);
+   background-color: var(--rojo-oscuro);
    color: var(--blanco);
 }
 
 .card-buttons .delete:hover {
-   background-color: var(--rojo-oscuro);
+   background-color: var(--rojo-hover);
    color: var(--blanco);
 }
 
@@ -317,7 +324,7 @@ button.secundario:hover {
    align-self: flex-start;
    font-family: 'Fredoka', sans-serif;
    font-size: 0.75rem;
-   font-weight: 900;
+   font-weight: 700;
    letter-spacing: 0.04em;
    padding: 3px 12px;
    border-radius: 999px;
@@ -328,7 +335,7 @@ button.secundario:hover {
 
 /* Animales */
 .DISPONIBLE {
-   background-color: #B9E88A;
+   background-color: #BFE8A0;
    color: #1F4D0A;
 }
 
@@ -338,7 +345,7 @@ button.secundario:hover {
 }
 
 .ADOPTADO {
-   background-color: #9FD6F7;
+   background-color: #9FD3E4;
    color: #0B3C5D;
 }
 
@@ -348,8 +355,8 @@ button.secundario:hover {
 }
 
 .CUARENTENA {
-   background-color: #FFC078;
-   color: #6B3300;
+   background-color: var(--naranja-claro);
+   color: #5A2200;
 }
 
 .OBSERVACION {
@@ -369,12 +376,12 @@ button.secundario:hover {
 }
 
 .APROBADA {
-   background-color: #B9E88A;
+   background-color: #BFE8A0;
    color: #1F4D0A;
 }
 
 .RECHAZADA {
-   background-color: #FF9A94;
+   background-color: var(--rosa);
    color: #6B0F0B;
 }
 
@@ -384,6 +391,6 @@ button.secundario:hover {
 }
 
 .ENTREGADA {
-   background-color: #9FD6F7;
+   background-color: #9FD3E4;
    color: #0B3C5D;
 }
