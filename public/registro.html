@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Refugio de Mascotas</title>
+    <link rel="icon" href="favico.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1>Refugio de Mascotas</h1>
+    </header>
+
+    <main>
+
+        <!-- ==================== ANIMALES ==================== -->
+        <section id="seccion-animales">
+            <h2>Animales</h2>
+
+            <!-- Formulario de alta / modificación -->
+            <div class="formulario">
+                <h3>Datos del animal</h3>
+
+                <input type="hidden" id="animalId">
+
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" maxlength="40">
+                </div>
+
+                <div class="campo">
+                    <label for="especie">Especie</label>
+                    <select id="especie" onchange="actualizarDependientes()"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="raza">Raza</label>
+                    <select id="raza"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="jaula">Jaula</label>
+                    <select id="jaula"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="sexo">Sexo</label>
+                    <select id="sexo">
+                        <option value="M">Macho</option>
+                        <option value="H">Hembra</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fnac">Fecha de nacimiento</label>
+                    <input type="date" id="fnac">
+                </div>
+
+                <div class="campo">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" step="0.01" min="0.1" max="150">
+                </div>
+
+                <div class="campo">
+                    <label for="tamano">Tamaño</label>
+                    <select id="tamano">
+                        <option value="">(sin definir)</option>
+                        <option value="PEQUENO">Pequeño</option>
+                        <option value="MEDIANO">Mediano</option>
+                        <option value="GRANDE">Grande</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="color">Color</label>
+                    <input type="text" id="color" maxlength="40">
+                </div>
+
+                <div class="campo">
+                    <label for="estado">Estado</label>
+                    <select id="estado"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="obs">Observaciones</label>
+                    <textarea id="obs" rows="2" maxlength="500"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button id="btnGuardar" onclick="guardarAnimal()">Registrar Animal</button>
+                    <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">Cancelar</button>
+                </div>
+            </div>
+
+            <!-- Consulta dinámica: 5 filtros que se pueden combinar -->
+            <div class="filtros">
+                <h3>Consulta dinámica</h3>
+
+                <div class="campo">
+                    <label for="fNombre">Nombre</label>
+                    <input type="text" id="fNombre" placeholder="Contiene...">
+                </div>
+
+                <div class="campo">
+                    <label for="fEspecie">Especie</label>
+                    <select id="fEspecie"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="fSexo">Sexo</label>
+                    <select id="fSexo">
+                        <option value="">Todos</option>
+                        <option value="M">Macho</option>
+                        <option value="H">Hembra</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fEstado">Estado</label>
+                    <select id="fEstado"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="fJaula">Jaula</label>
+                    <select id="fJaula"></select>
+                </div>
+
+                <div class="form-buttons">
+                    <button onclick="getAnimales()">Buscar</button>
+                    <button onclick="limpiarFiltros()">Limpiar filtros</button>
+                </div>
+            </div>
+
+            <!-- Aquí app.js dibuja las tarjetas de los animales -->
+            <div id="animales" class="lista"></div>
+        </section>
+
+
+        <!-- ==================== ADOPCIONES ==================== -->
+        <section id="seccion-adopciones">
+            <h2>Adopciones</h2>
+
+            <div class="formulario">
+                <h3>Registrar solicitud</h3>
+
+                <div class="campo">
+                    <label for="adAnimal">Animal disponible</label>
+                    <select id="adAnimal"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="adAdoptante">Adoptante</label>
+                    <select id="adAdoptante"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="adObs">Observaciones</label>
+                    <textarea id="adObs" rows="2" maxlength="500"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button onclick="registrarAdopcion()">Registrar solicitud</button>
+                </div>
+            </div>
+
+            <!-- Aquí app.js dibuja las tarjetas de las adopciones -->
+            <div id="adopciones" class="lista"></div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
