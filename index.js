@@ -21,14 +21,14 @@ app.get('/catalogos',async(req,res) => {
   const pool = await poolPromise;
   const [e, r, j, a] = await Promise.all([
   pool.request().query(`SELECT IdEspecie, NombreEspecie From Especies e ORDER BY IdEspecie`),
-  pool.request().query(`SELECT IdRaza, NombreRaza FROM Razas r ORDER BY IdRaza`),
-  pool.request().query(`SELECT IdJaula, CodigoJaula FROM Jaulas j ORDER BY IdJaula`),
+  pool.request().query(`SELECT IdRaza, IdEspecie, NombreRaza FROM Razas r ORDER BY IdRaza`),
+  pool.request().query(`SELECT IdJaula, IdEspecie, CodigoJaula FROM Jaulas j ORDER BY IdJaula`),
   pool.request().query(`SELECT IdAdoptante, CONCAT(Nombre,' ',ApellidoPaterno) AS NombreCompleto FROM Adoptantes ORDER BY Nombre`) ]);
   res.json({especies: e.recordset, razas: r.recordset, jaulas: j.recordset, adoptantes: a.recordset });
   }catch(err){ manejarError(res,err);}
 });
 
-async function paramsAnimal(r,b){
+function paramsAnimal(r,b){
   return r
   .input('Nombre',sql.VarChar(40), b.nombre)
   .input('IdEspecie', sql.TinyInt,b.especie)
