@@ -79,7 +79,7 @@ function limpiarCampos(){
   document.getElementById('sexo').value = 'M';
   document.getElementById('estado').value = 'DISPONIBLE';
   actualizarDependientes();
-  document.getElementById('btnGuardar').textContent = 'Insertar Animal';
+  document.getElementById('btnGuardar').textContent = 'Registrar Animal';
   document.getElementById('btnCancelar').style.display = 'none';
 }
 
