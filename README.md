@@ -31,9 +31,9 @@
 ## index.html y style.css
 - [x] Nombres del HTML actualizados (`getAnimales`)
 - [ ] Revisar que todos los id coincidan con los de app.js
-- [x] Texto del botón: HTML dice "Crear Animal" y `limpiarCampos` pone "Insertar Animal"
-- [x] Favicon (opcional)
-- [x] Diseño en style.css
+- [ ] Texto del botón: HTML dice "Crear Animal" y `limpiarCampos` pone "Insertar Animal"
+- [ ] Favicon (opcional)
+- [ ] Diseño en style.css
 
 ## Base de datos
 - [x] Revisados SP 2 y SP 3
