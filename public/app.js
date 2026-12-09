@@ -1,6 +1,7 @@
 const apiURL = '/animales';
 const adopcionesURL = '/adopciones'
-const ESTADOS = ['DISPONIBLE', 'FALLECIDO', 'ADOPTADO', 'EN TRATAMIENTO', 'CUARENTENA', 'OBSERVACION', 'RESERVADO'];
+const adoptantesURL = '/adoptantes'
+let catalogos = { especies: [], razas: [], jaulas: [], adoptantes: [] };
 
 //convertir el html a texto (por los innerHTML)
 function sanitize(texto){
@@ -11,6 +12,37 @@ function llenarSelect(id,items,valor,texto,primera) {
   const select = document.getElementById(id);
 
   select.innerHTML = (primera !== undefined ? `<option value="">${primera}</option>` : '') + items.map( i => `<option value="${sanitize(i[valor])}">${sanitize(i[texto])}</option>`).join('');
+}
+
+// llenar razas, especies, jaulas ...
+async function cargarCatalogos() {
+  try {
+    const res = await fetch('/catalogos');
+    catalogos = await res.json();
+
+    llenarSelect(`fEspecie`, catalogos.especies, 'IdEspecie','NombreEspecie','Todas' );
+    llenarSelect('fJaula', catalogos.jaulas, 'IdJaula', 'CodigoJaula', 'Todas');
+
+    llenarSelect('especie', catalogos.especies, 'IdEspecie', 'NombreEspecie');
+    llenarSelect('adAdoptante', catalogos.adoptantes, 'IdAdoptante', 'NombreCompleto');
+    actualizarDependientes();
+  	
+  } catch (error) {
+    alert("Error al cargar los catalogos")
+    console.error(error)
+  }
+}
+
+// Raza y jaula dependen de la especie elegida
+function actualizarDependientes(idRaza = '',idJaula = ''){
+  const idEspecie = parseInt(document.getElementById('especie').value);
+
+  llenarSelect('raza', catalogos.razas.filter(r => r.IdEspecie === idEspecie), 'IdRaza', 'NombreRaza', '(sin raza)');
+  llenarSelect('jaula', catalogos.jaulas.filter(j => j.IdEspecie === idEspecie), 'IdJaula', 'CodigoJaula', '(sin jaula)');
+
+  document.getElementById('raza').value = idRaza ?? '';
+  document.getElementById('jaula').value = idJaula ?? '';
+
 }
 
 async function getAnimales(){
@@ -66,6 +98,102 @@ async function getAnimales(){
 }
 
 async function guardarAnimal(){
+
+  const id = document.getElementById('animalId').value;
+
+  const nombre = document.getElementById('nombre').value.trim();
+  const idEspecie = parseInt(document.getElementById('especie').value);
+
+  if (!nombre || isNaN(idEspecie)) {
+    alert("El nombre y la especie son obligatorios.");
+    return;
+  }
+
+const animal = {
+  nombre,
+  especie: idEspecie,
+  raza: document.getElementById('raza').value || null,
+  jaula: document.getElementById('jaula').value || null,
+  sexo: document.getElementById('sexo').value,
+  fechaNacimiento: document.getElementById('fnac').value || null,
+  pesoKg: document.getElementById('peso').value || null,
+  tamano: document.getElementById('tamano').value || null,
+  color: document.getElementById('color').value.trim() || null,
+  estado: document.getElementById('estado').value,
+  observaciones: document.getElementById('obs').value.trim() || null
+};
+
+  try {
+    const res = await fetch(id ? `${apiURL}/${id}` : apiURL, {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(animal)
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje || "Animal guardado correctamente");
+
+    if (res.ok) {
+      limpiarCampos();
+      refrescar();
+    }
+
+  } catch (error) {
+    alert("Error al guardar animal");
+    console.error(error);
+  }
+}
+
+// Metodo para eliminar animales de la API
+async function eliminarAnimal(id) {
+
+  if (!confirm("¿Estás seguro de eliminar este animal?")) return;
+
+  try {
+    const res = await fetch(`${apiURL}/${id}`, {
+      method: 'DELETE'
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje || "Animal eliminado correctamente");
+
+    refrescar();
+
+  } catch (error) {
+    alert("Error al eliminar animal");
+    console.error(error);
+  }
+}
+
+// Metodo para consultar animales por ID para la actualizacion
+async function actualizarAnimal(id) {
+  try {
+    const res = await fetch(`${apiURL}/${id}`);
+    const animal = await res.json();
+
+    document.getElementById('animalId').value = animal.IdAnimal;
+    document.getElementById('nombre').value = animal.Nombre;
+    document.getElementById('especie').value = animal.IdEspecie;
+    actualizarDependientes(animal.IdRaza, animal.IdJaula);
+    document.getElementById('sexo').value = animal.Sexo;
+    document.getElementById('fnac').value = animal.FechaNacimiento ? String(animal.FechaNacimiento).slice(0, 10) : '';
+    document.getElementById('peso').value = animal.PesoKg ?? '';
+    document.getElementById('tamano').value = animal.Tamano ?? '';
+    document.getElementById('color').value = animal.Color ?? '';
+    document.getElementById('estado').value = animal.Estado;
+    document.getElementById('obs').value = animal.Observaciones ?? '';
+
+    document.getElementById('btnGuardar').textContent = 'Guardar cambios';
+    document.getElementById('btnCancelar').style.display = 'inline-block';
+
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    alert("Error al cargar animal");
+    console.error(error);
+  }
 }
 
 function limpiarCampos(){
@@ -84,5 +212,19 @@ function limpiarCampos(){
 }
 
 function limpiarFiltros(){
-
+  ['fNombre', 'fEspecie', 'fSexo', 'fEstado', 'fJaula'].forEach(id => document.getElementById(id).value = '');
+  getAnimales();
 }
+
+function refrescar() {
+  getAnimales();
+ // getAdopciones();
+ // getAdoptantes();
+}
+
+async function iniciar(){
+  await cargarCatalogos();
+  refrescar();
+}
+
+iniciar();
