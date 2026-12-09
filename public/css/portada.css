@@ -1,0 +1,52 @@
+html {
+  height: 100%;
+}
+
+body.portada {
+  margin: 0;
+  height: 100%;
+  background: url("../img/portada.png") center / cover no-repeat;
+  overflow: hidden;
+}
+
+.escena {
+  position: relative;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* animalitos */
+.animalito {
+  position: absolute;
+  bottom: 50px;
+  width: 220px;
+  animation: ladear 1s infinite alternate;
+}
+
+.a1 { left: 300px; }
+.a2 { left: 650px; }
+.a3 { left: 1000px; }
+
+@keyframes ladear {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+
+/* boton */
+.boton-entrar {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 460px;
+}
+
+.boton-entrar img {
+  width: 100%;
+}
+
+.boton-entrar:hover {
+  transform: scale(1.1);
+}

@@ -1,39 +1,386 @@
-const app = express();
-require("../index.js").config();
+const apiURL = '/animales';
+const adopcionesURL = '/adopciones'
+const adoptantesURL = '/adoptantes'
+let catalogos = { especies: [], razas: [], jaulas: [], adoptantes: [] };
 
-async function llenarSelect(idSelect, url, textoDefault = "Todos") {
-  const select = document.getElementById(idSelect);
+//convertir el html a texto (por los innerHTML)
+function sanitize(texto){
+  return String(texto ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// ponerle las opciones al select
+function llenarSelect(id,items,valor,texto,primera) {
+  const select = document.getElementById(id);
+
+  select.innerHTML = (primera !== undefined ? `<option value="">${primera}</option>` : '') + items.map( i => `<option value="${sanitize(i[valor])}">${sanitize(i[texto])}</option>`).join('');
+}
+
+// llenar razas, especies, jaulas ...
+async function cargarCatalogos() {
   try {
-    const resp = await fetch(url);
-    const { datos } = await resp.json();
+    const res = await fetch('/catalogos');
+    catalogos = await res.json();
 
-    select.innerHTML = `<option value="">${textoDefault}</option>`;
-    datos.forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d.valor;
-      opt.textContent = d.texto;
-      select.appendChild(opt);
-    });
-  } catch (err) {
-    console.error("Error al cargar " + idSelect, err);
-    select.innerHTML = '<option value="">Error al cargar</option>';
+    llenarSelect(`fEspecie`, catalogos.especies, 'IdEspecie','NombreEspecie','Todas' );
+    llenarSelect('fJaula', catalogos.jaulas, 'IdJaula', 'CodigoJaula', 'Todas');
+
+    llenarSelect('especie', catalogos.especies, 'IdEspecie', 'NombreEspecie');
+    llenarSelect('adAdoptante', catalogos.adoptantes, 'IdAdoptante', 'NombreCompleto');
+    actualizarDependientes();
+  	
+  } catch (error) {
+    alert("Error al cargar los catalogos")
+    console.error(error)
   }
 }
 
-// Carga todos los filtros al abrir la página
-function cargarFiltros() {
-  llenarSelect("fEspecie", "/catalogos/especies");
-  llenarSelect("fEstado", "/catalogos/estados");
-  llenarSelect("fJaula", "/catalogos/jaulas");
+// Raza y jaula dependen de la especie elegida
+function actualizarDependientes(idRaza = '',idJaula = ''){
+  const idEspecie = parseInt(document.getElementById('especie').value);
+
+  llenarSelect('raza', catalogos.razas.filter(r => r.IdEspecie === idEspecie), 'IdRaza', 'NombreRaza', '(sin raza)');
+  llenarSelect('jaula', catalogos.jaulas.filter(j => j.IdEspecie === idEspecie), 'IdJaula', 'CodigoJaula', '(sin jaula)');
+
+  document.getElementById('raza').value = idRaza ?? '';
+  document.getElementById('jaula').value = idJaula ?? '';
+
 }
 
-document.addEventListener("DOMContentLoaded", cargarFiltros);
+async function getAnimales(){
+  try {
+    const filtros = {nombre: 'fNombre', especie: 'fEspecie', sexo: 'fSexo', estado: 'fEstado', jaula: 'fJaula'}; // del html
+    const params = new URLSearchParams();
 
-function limpiarFiltros() {
-  document.getElementById("fNombre").value = "";
-  document.getElementById("fEspecie").value = "";
-  document.getElementById("fSexo").value = "";
-  document.getElementById("fEstado").value = "";
-  document.getElementById("fJaula").value = "";
-  obtenerAnimales();
+    // agregar solo los filtros que el usuario puso
+    for(const [clave, id] of Object.entries(filtros)){
+      const valor = document.getElementById(id).value.trim();
+      if(valor) params.set(clave,valor);
+    }
+
+    const res = await fetch(`${apiURL}?${params}`);
+    const data = await res.json();
+
+    const animalesDiv = document.getElementById('animales');
+    animalesDiv.innerHTML = '';
+
+    if(data.datos.length === 0) {
+      animalesDiv.innerHTML = '<p class ="vacio"> Ningun animal coincide con los filtros.</p>';
+      return;
+    }
+
+    data.datos.forEach( animal =>{
+      const div = document.createElement('div');
+      div.className = 'animal';
+      div.innerHTML = `
+	  <h3>${sanitize(animal.Nombre)}</h3>
+	  <span class="estado ${animal.Estado.replace(/ /g, '-')}">${sanitize(animal.Estado)}</span>
+                <p><strong>Especie:</strong> ${sanitize(animal.NombreEspecie)}</p>
+                <p><strong>Raza:</strong> ${sanitize(animal.NombreRaza || '—')}</p>
+                <p><strong>Jaula:</strong> ${sanitize(animal.CodigoJaula || '—')}</p>
+                <p><strong>Sexo:</strong> ${animal.Sexo === 'M' ? 'Macho' : 'Hembra'}</p>
+                <p><strong>Peso:</strong> ${animal.PesoKg ?? '—'} kg</p>
+
+                <div class="card-buttons">
+                    <button onclick="actualizarAnimal(${animal.IdAnimal})">
+                        Actualizar
+                    </button>
+
+                    <button class="delete" onclick="eliminarAnimal(${animal.IdAnimal})">
+                        Eliminar
+                    </button>
+                </div>
+      `;
+      animalesDiv.appendChild(div);
+    });
+  	
+  } catch (err) { 
+    console.error(err);
+  }
 }
+
+async function guardarAnimal(){
+
+  const id = document.getElementById('animalId').value;
+
+  const nombre = document.getElementById('nombre').value.trim();
+  const idEspecie = parseInt(document.getElementById('especie').value);
+
+  if (!nombre || isNaN(idEspecie)) {
+    alert("El nombre y la especie son obligatorios.");
+    return;
+  }
+
+const animal = {
+  nombre,
+  especie: idEspecie,
+  raza: document.getElementById('raza').value || null,
+  jaula: document.getElementById('jaula').value || null,
+  sexo: document.getElementById('sexo').value,
+  fechaNacimiento: document.getElementById('fnac').value || null,
+  pesoKg: document.getElementById('peso').value || null,
+  tamano: document.getElementById('tamano').value || null,
+  color: document.getElementById('color').value.trim() || null,
+  estado: document.getElementById('estado').value,
+  observaciones: document.getElementById('obs').value.trim() || null
+};
+
+  try {
+    const res = await fetch(id ? `${apiURL}/${id}` : apiURL, {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(animal)
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje || "Animal guardado correctamente");
+
+    if (res.ok) {
+      limpiarCampos();
+      refrescar();
+    }
+
+  } catch (error) {
+    alert("Error al guardar animal");
+    console.error(error);
+  }
+}
+
+// Metodo para eliminar animales de la API
+async function eliminarAnimal(id) {
+
+  if (!confirm("¿Estás seguro de eliminar este animal?")) return;
+
+  try {
+    const res = await fetch(`${apiURL}/${id}`, {
+      method: 'DELETE'
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje || "Animal eliminado correctamente");
+
+    refrescar();
+
+  } catch (error) {
+    alert("Error al eliminar animal");
+    console.error(error);
+  }
+}
+
+// Metodo para consultar animales por ID para la actualizacion
+async function actualizarAnimal(id) {
+  try {
+    const res = await fetch(`${apiURL}/${id}`);
+    const animal = await res.json();
+
+    document.getElementById('animalId').value = animal.IdAnimal;
+    document.getElementById('nombre').value = animal.Nombre;
+    document.getElementById('especie').value = animal.IdEspecie;
+    actualizarDependientes(animal.IdRaza, animal.IdJaula);
+    document.getElementById('sexo').value = animal.Sexo;
+    document.getElementById('fnac').value = animal.FechaNacimiento ? String(animal.FechaNacimiento).slice(0, 10) : '';
+    document.getElementById('peso').value = animal.PesoKg ?? '';
+    document.getElementById('tamano').value = animal.Tamano ?? '';
+    document.getElementById('color').value = animal.Color ?? '';
+    document.getElementById('estado').value = animal.Estado;
+    document.getElementById('obs').value = animal.Observaciones ?? '';
+
+    document.getElementById('btnGuardar').textContent = 'Guardar cambios';
+    document.getElementById('btnCancelar').style.display = 'inline-block';
+
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    alert("Error al cargar animal");
+    console.error(error);
+  }
+}
+
+// ===================== ADOPCIONES =====================
+
+// Metodo GET para obtener las adopciones y los animales disponibles
+async function getAdopciones() {
+  try {
+    const [resAdop, resDisp] = await Promise.all([
+      fetch(adopcionesURL),
+      fetch(`${apiURL}?estado=DISPONIBLE`)
+    ]);
+    const adopciones = (await resAdop.json()).datos;
+    const disponibles = (await resDisp.json()).datos;
+
+    llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
+
+    const adopcionesDiv = document.getElementById('adopciones');
+    adopcionesDiv.innerHTML = '';
+
+    if (adopciones.length === 0) {
+      adopcionesDiv.innerHTML = '<p class="vacio">Aún no hay adopciones registradas.</p>';
+      return;
+    }
+
+    adopciones.forEach(adopcion => {
+      const div = document.createElement('div');
+      div.className = 'adopcion';
+
+      const activa = adopcion.EstadoAdopcion === 'SOLICITADA' || adopcion.EstadoAdopcion === 'APROBADA';
+      const botones = !activa ? '' : `
+                <div class="card-buttons">
+                    ${adopcion.EstadoAdopcion === 'SOLICITADA'
+                      ? `<button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'APROBADA')">Aprobar</button>`
+                      : `<button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'ENTREGADA')">Entregar</button>`}
+                    <button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'RECHAZADA')">Rechazar</button>
+                    <button class="delete" onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'CANCELADA')">Cancelar</button>
+                </div>`;
+
+      div.innerHTML = `
+                <h3>${sanitize(adopcion.Animal)}</h3>
+                <span class="estado ${sanitize(adopcion.EstadoAdopcion)}">${sanitize(adopcion.EstadoAdopcion)}</span>
+                <p><strong>Adoptante:</strong> ${sanitize(adopcion.Adoptante)}</p>
+                <p><strong>Solicitud:</strong> ${String(adopcion.FechaSolicitud).slice(0, 10)}</p>
+                <p><strong>Resolución:</strong> ${adopcion.FechaResolucion ? String(adopcion.FechaResolucion).slice(0, 10) : '—'}</p>
+                ${botones}
+            `;
+
+      adopcionesDiv.appendChild(div);
+    });
+
+  } catch (error) {
+    alert("Error al obtener las adopciones");
+    console.error(error);
+  }
+}
+
+
+// Metodo POST para registrar una solicitud de adopcion (stored procedure)
+async function registrarAdopcion() {
+
+  const idAnimal = parseInt(document.getElementById('adAnimal').value);
+  const idAdoptante = parseInt(document.getElementById('adAdoptante').value);
+
+  if (isNaN(idAnimal) || isNaN(idAdoptante)) {
+    alert("Selecciona un animal disponible y un adoptante.");
+    return;
+  }
+
+  try {
+    const res = await fetch(adopcionesURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idAnimal,
+        idAdoptante,
+        observaciones: document.getElementById('adObs').value.trim()
+      })
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    if (res.ok) {
+      document.getElementById('adObs').value = '';
+      refrescar();
+    }
+
+  } catch (error) {
+    alert("Error al registrar la adopción");
+    console.error(error);
+  }
+}
+
+// Metodo PUT para aprobar, rechazar, cancelar o entregar una adopcion (stored procedure)
+async function resolverAdopcion(id, resultado) {
+  try {
+    const res = await fetch(`${adopcionesURL}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resultado })
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    refrescar();
+
+  } catch (error) {
+    alert("Error al actualizar la adopción");
+    console.error(error);
+  }
+}
+
+// Metodo POST para registrar un adoptante (stored procedure)
+async function registrarAdoptante(event) {
+  if (event) event.preventDefault();   // si el formulario es un <form>, evita que recargue la página
+
+  const valor = id => document.getElementById(id).value.trim();
+
+  const adoptante = {
+    nombre: valor('aNombre'),
+    apellidoPaterno: valor('aApPaterno'),
+    apellidoMaterno: valor('aApMaterno') || null,
+    telefono: valor('aTelefono'),
+    correo: valor('aCorreo') || null,
+    calle: valor('aCalle'),
+    numero: valor('aNumero'),
+    colonia: valor('aColonia'),
+    codigoPostal: valor('aCP'),
+    ciudad: valor('aCiudad'),
+    estado: valor('aEstado')
+  };
+
+  try {
+    const res = await fetch(adoptantesURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(adoptante)
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    if (res.ok) {
+      ['aNombre', 'aApPaterno', 'aApMaterno', 'aTelefono', 'aCorreo', 'aCalle',
+       'aNumero', 'aColonia', 'aCP', 'aCiudad', 'aEstado']
+        .forEach(id => document.getElementById(id).value = '');
+    }
+
+  } catch (error) {
+    alert("Error al registrar adoptante");
+    console.error(error);
+  }
+}
+
+function limpiarCampos(){
+  document.getElementById('animalId').value = '';
+  document.getElementById('nombre').value = '';
+  document.getElementById('fnac').value = '';
+  document.getElementById('peso').value = '';
+  document.getElementById('tamano').value = '';
+  document.getElementById('color').value = ''; //todos los id's del html
+  document.getElementById('obs').value = '';
+  document.getElementById('sexo').value = 'M';
+  document.getElementById('estado').value = 'DISPONIBLE';
+  actualizarDependientes();
+  document.getElementById('btnGuardar').textContent = 'Registrar Animal';
+  document.getElementById('btnCancelar').style.display = 'none';
+}
+
+function limpiarFiltros(){
+  ['fNombre', 'fEspecie', 'fSexo', 'fEstado', 'fJaula'].forEach(id => document.getElementById(id).value = '');
+  getAnimales();
+}
+
+function refrescar() {
+  getAnimales();
+  getAdopciones();
+ // getAdoptantes();
+}
+
+async function iniciar(){
+  await cargarCatalogos();
+  refrescar();
+}
+
+iniciar();
