@@ -196,6 +196,119 @@ async function actualizarAnimal(id) {
   }
 }
 
+// ===================== ADOPCIONES =====================
+
+// Metodo GET para obtener las adopciones y los animales disponibles
+async function getAdopciones() {
+  try {
+    const [resAdop, resDisp] = await Promise.all([
+      fetch(adopcionesURL),
+      fetch(`${apiURL}?estado=DISPONIBLE`)
+    ]);
+    const adopciones = (await resAdop.json()).datos;
+    const disponibles = (await resDisp.json()).datos;
+
+    llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
+
+    const adopcionesDiv = document.getElementById('adopciones');
+    adopcionesDiv.innerHTML = '';
+
+    if (adopciones.length === 0) {
+      adopcionesDiv.innerHTML = '<p class="vacio">Aún no hay adopciones registradas.</p>';
+      return;
+    }
+
+    adopciones.forEach(adopcion => {
+      const div = document.createElement('div');
+      div.className = 'adopcion';
+
+      const activa = adopcion.EstadoAdopcion === 'SOLICITADA' || adopcion.EstadoAdopcion === 'APROBADA';
+      const botones = !activa ? '' : `
+                <div class="card-buttons">
+                    ${adopcion.EstadoAdopcion === 'SOLICITADA'
+                      ? `<button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'APROBADA')">Aprobar</button>`
+                      : `<button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'ENTREGADA')">Entregar</button>`}
+                    <button onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'RECHAZADA')">Rechazar</button>
+                    <button class="delete" onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'CANCELADA')">Cancelar</button>
+                </div>`;
+
+      div.innerHTML = `
+                <h3>${sanitize(adopcion.Animal)}</h3>
+                <span class="estado ${sanitize(adopcion.EstadoAdopcion)}">${sanitize(adopcion.EstadoAdopcion)}</span>
+                <p><strong>Adoptante:</strong> ${sanitize(adopcion.Adoptante)}</p>
+                <p><strong>Solicitud:</strong> ${String(adopcion.FechaSolicitud).slice(0, 10)}</p>
+                <p><strong>Resolución:</strong> ${adopcion.FechaResolucion ? String(adopcion.FechaResolucion).slice(0, 10) : '—'}</p>
+                ${botones}
+            `;
+
+      adopcionesDiv.appendChild(div);
+    });
+
+  } catch (error) {
+    alert("Error al obtener las adopciones");
+    console.error(error);
+  }
+}
+
+
+// Metodo POST para registrar una solicitud de adopcion (stored procedure)
+async function registrarAdopcion() {
+
+  const idAnimal = parseInt(document.getElementById('adAnimal').value);
+  const idAdoptante = parseInt(document.getElementById('adAdoptante').value);
+
+  if (isNaN(idAnimal) || isNaN(idAdoptante)) {
+    alert("Selecciona un animal disponible y un adoptante.");
+    return;
+  }
+
+  try {
+    const res = await fetch(adopcionesURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idAnimal,
+        idAdoptante,
+        observaciones: document.getElementById('adObs').value.trim()
+      })
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    if (res.ok) {
+      document.getElementById('adObs').value = '';
+      refrescar();
+    }
+
+  } catch (error) {
+    alert("Error al registrar la adopción");
+    console.error(error);
+  }
+}
+
+// Metodo PUT para aprobar, rechazar, cancelar o entregar una adopcion (stored procedure)
+async function resolverAdopcion(id, resultado) {
+  try {
+    const res = await fetch(`${adopcionesURL}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resultado })
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    refrescar();
+
+  } catch (error) {
+    alert("Error al actualizar la adopción");
+    console.error(error);
+  }
+}
+
 function limpiarCampos(){
   document.getElementById('animalId').value = '';
   document.getElementById('nombre').value = '';
@@ -218,7 +331,7 @@ function limpiarFiltros(){
 
 function refrescar() {
   getAnimales();
- // getAdopciones();
+  getAdopciones();
  // getAdoptantes();
 }
 

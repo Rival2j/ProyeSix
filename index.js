@@ -93,6 +93,43 @@ app.get('/adopciones', async(req,res)=>{
   }catch (err){ manejarError(res,err)}
 });
 
+// api get (adopciones por id)
+app.get('/adopciones/:id', async(req,res) => {
+  try{
+    const pool = await poolPromise;
+    const result = await pool.request().input('Id',sql.Int, req.params.id).query(`
+    SELECT *
+    FROM Adopciones
+    WHERE IdAdopcion = @Id`);
+    if ( result.recordset.length === 0) return res.status(404).json({mensaje: 'no encontrado'});
+      res.json(result.recordset[0])
+  }catch(err){manejarError(res,err);}
+});
+
+// api post (adopciones) - stored procedure
+app.post('/adopciones', async (req, res) => {
+  try {
+    const pool = await poolPromise;
+    await pool.request()
+      .input('IdAnimal', sql.Int, req.body.idAnimal)
+      .input('IdAdoptante', sql.Int, req.body.idAdoptante)
+      .input('Observaciones', sql.VarChar(500), req.body.observaciones || null)
+      .execute('sp_RegistrarAdopcion');
+    res.status(201).json({ mensaje: 'Solicitud de adopción registrada' });
+  } catch (err) { manejarError(res, err, 'El animal o el adoptante no existe, o el animal ya tiene una adopción en proceso.'); }
+});
+
+// api put (adopciones) - stored procedure
+app.put('/adopciones/:id', async (req, res) => {
+  try {
+    const pool = await poolPromise;
+    await pool.request()
+      .input('IdAdopcion', sql.Int, req.params.id)
+      .input('Resultado', sql.VarChar(15), req.body.resultado)
+      .execute('sp_ResolverAdopcion');
+    res.json({ mensaje: 'Adopción actualizada: ' + req.body.resultado });
+  } catch (err) { manejarError(res, err); }
+});
 // api get (animales por id)
 app.get('/animales/:id', async(req,res) => {
   try{
