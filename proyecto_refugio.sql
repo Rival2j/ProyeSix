@@ -163,4 +163,25 @@ GO
 
 -- agregar mas de ser necesario
 
-SELECT * FROM Animales
+-- SP 1: alta de Adoptantes
+CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
+    @Nombre          VARCHAR(60),
+    @ApellidoPaterno VARCHAR(40),
+    @ApellidoMaterno VARCHAR(40)  = NULL,
+    @Telefono        VARCHAR(15),
+    @Correo          VARCHAR(100) = NULL,
+    @Calle           VARCHAR(80),
+    @Numero          VARCHAR(12),
+    @Colonia         VARCHAR(60),
+    @CodigoPostal    CHAR(5),
+    @Ciudad          VARCHAR(60),
+    @Estado          VARCHAR(60)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO Adoptantes (Nombre, ApellidoPaterno, ApellidoMaterno, Telefono, Correo,
+                            Calle, Numero, Colonia, CodigoPostal, Ciudad, Estado)
+    VALUES (@Nombre, @ApellidoPaterno, @ApellidoMaterno, @Telefono, @Correo,
+            @Calle, @Numero, @Colonia, @CodigoPostal, @Ciudad, @Estado);
+END
+GO
