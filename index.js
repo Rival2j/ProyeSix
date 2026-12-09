@@ -81,6 +81,41 @@ app.get('/adopciones', async(req,res)=>{
   }catch (err){ manejarError(res,err)}
 });
 
+// api post (adopciones)
+app.post('/adopciones', async(req,res)=>{
+  try{
+    const pool = await poolPromise;
+    const {idAnimal, idAdoptante, fechaSolicitud, estadoAdopcion, observaciones} = req.body;
+    const result = await pool.request()
+      .input('IdAnimal',sql.Int, idAnimal)
+      .input('IdAdoptante',sql.Int, idAdoptante)
+      .input('FechaSolicitud',sql.Date, fechaSolicitud)
+      .input('EstadoAdopcion',sql.VarChar(18), estadoAdopcion)
+      .input('Observaciones',sql.VarChar(500), observaciones || null)
+      .query(`INSERT INTO Adopciones (IdAnimal, IdAdoptante, FechaSolicitud, EstadoAdopcion, Observaciones)
+              VALUES (@IdAnimal, @IdAdoptante, @FechaSolicitud, @EstadoAdopcion, @Observaciones)`);
+    res.status(201).json({mensaje: 'Adopción registrada correctamente'});
+  }catch(err){ manejarError(res,err);}
+});
+
+// api put (adopciones)
+app.put('/adopciones/:id', async(req,res)=>{
+  try{  
+    const pool = await poolPromise;
+    const {fechaResolucion, estadoAdopcion, observaciones} = req.body;
+    const result = await pool.request()
+      .input('Id',sql.Int, req.params.id)
+      .input('FechaResolucion',sql.Date, fechaResolucion || null)
+      .input('EstadoAdopcion',sql.VarChar(18), estadoAdopcion)
+      .input('Observaciones',sql.VarChar(500), observaciones || null)
+      .query(`UPDATE Adopciones SET FechaResolucion=@FechaResolucion, EstadoAdopcion=@EstadoAdopcion, Observaciones=@Observaciones
+              WHERE IdAdopcion=@Id`);
+    if (result.rowsAffected[0] === 0) return res.status(404).json({mensaje: 'Adopción no encontrada'});
+    res.json({mensaje: 'Adopción actualizada correctamente'});
+  }catch(err){ manejarError(res,err);}
+});
+
+
 // api get (animales por id)
 app.get('/animales/:id', async(req,res) => {
   try{
