@@ -18,7 +18,9 @@ function llenarSelect(id,items,valor,texto,primera) {
 async function cargarCatalogos() {
   try {
     const res = await fetch('/catalogos');
-    catalogos = await res.json();
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.mensaje || 'Error al cargar los catálogos');
+    catalogos = data;
 
     llenarSelect(`fEspecie`, catalogos.especies, 'IdEspecie','NombreEspecie','Todas' );
     llenarSelect('fJaula', catalogos.jaulas, 'IdJaula', 'CodigoJaula', 'Todas');
@@ -58,6 +60,7 @@ async function getAnimales(){
 
     const res = await fetch(`${apiURL}?${params}`);
     const data = await res.json();
+    if (!res.ok) throw new Error(data.mensaje || 'Error al consultar animales');
 
     const animalesDiv = document.getElementById('animales');
     animalesDiv.innerHTML = '';
@@ -205,8 +208,12 @@ async function getAdopciones() {
       fetch(adopcionesURL),
       fetch(`${apiURL}?estado=DISPONIBLE`)
     ]);
-    const adopciones = (await resAdop.json()).datos;
-    const disponibles = (await resDisp.json()).datos;
+    const adopData = await resAdop.json();
+    const dispData = await resDisp.json();
+    if (!resAdop.ok) throw new Error(adopData.mensaje || 'Error al consultar adopciones');
+    if (!resDisp.ok) throw new Error(dispData.mensaje || 'Error al consultar animales disponibles');
+    const adopciones = adopData.datos;
+    const disponibles = dispData.datos;
 
     llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
 
