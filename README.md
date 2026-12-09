@@ -1,18 +1,52 @@
-# TODO
+## TODO - ProyeSix
 
-## APIS
-### GET
-- [x] Catalogos
-- [x] Animales (consulta dinamica)
-- [x] Animales (por id)
-- [x] Adopciones
-- [ ] Catalogos (para los select de los formularios)
-### PUT
-- [x] Animales (por id)
-- [ ] Adopcopnes (por id) 
-### POST
-- [x] Animales
-- [ ] Adopciones
+## index.js (servidor)
+- [x] Manejo de errores (`manejarError`) y `MSG_ANIMAL`
+- [x] `paramsAnimal` (sin async)
+- [x] `GET /catalogos` (con IdEspecie en razas y jaulas)
+- [x] `GET /animales` (consulta dinámica con 5 filtros)
+- [x] `GET /animales/:id`
+- [x] `POST /animales` (sp_InsertarAnimal)
+- [x] `PUT /animales/:id`
+- [x] `DELETE /animales/:id`
+- [x] `GET /adopciones`
+- [ ] `POST /adopciones` (sp_RegistrarAdopcion)
+- [ ] `PUT /adopciones/:id` (sp_ResolverAdopcion)
+
+## app.js (frontend)
+- [x] Variables del inicio: `apiURL`, `adopcionesURL`, `ESTADOS`
+- [x] `sanitize` y `llenarSelect`
+- [x] `getAnimales` (consulta dinámica, tarjetas con `appendChild`)
+- [x] `limpiarCampos`
+- [ ] Declarar `let catalogos = {...}` (la va a usar `cargarCatalogos`)
+- [ ] `cargarCatalogos()` (llenar los select: especie, estado, filtros, adoptantes)
+- [ ] `actualizarDependientes()` (raza y jaula según la especie; ya la llama `limpiarCampos`)
+- [ ] `limpiarFiltros()` (existe vacía)
+- [ ] `guardarAnimal()` (existe vacía; POST o PUT según haya id)
+- [ ] `actualizarAnimal(id)` (consulta por ID y llena el formulario)
+- [ ] `eliminarAnimal(id)`
+- [ ] Adopciones: `obtenerAdopciones()`, `registrarAdopcion()`, `resolverAdopcion(id, resultado)`
+- [ ] `refrescar()` e `iniciar()` al final del archivo 
+
+## index.html y style.css
+- [x] Nombres del HTML actualizados (`getAnimales`)
+- [ ] Revisar que todos los id coincidan con los de app.js
+- [ ] Texto del botón: HTML dice "Crear Animal" y `limpiarCampos` pone "Insertar Animal"
+- [ ] Favicon (opcional)
+- [ ] Diseño en style.css
+
+## Base de datos
+- [x] Revisados SP 2 y SP 3
+- [ ] Revisar SP 1 (alta de animal)
+- [ ] Todos los integrantes: script de la maestra y luego proyecto_refugio.sql
+
+## Pruebas
+- [ ] Los 5 filtros solos y combinados
+- [ ] Alta, modificación y baja de animal
+- [ ] Adopción completa: solicitar, aprobar, entregar
+- [ ] Errores a propósito (jaula de otra especie, animal no disponible)
+- [ ] Cada integrante lo prueba en su computadora
+
 
 ## Clonar el repositorio
 ```bash
@@ -33,28 +67,4 @@ PORT=3001
 ## instalar dependencias
 ```bash
 npm install
-```
---- - 
-
-> [!IMPORTANT]
-> * REVISAR EL SQL Y LA BD DE LA MAESTRA PARA HACER LAS APIS
-> * Revisar index.js (apis)
-
---- -
-
-### Ejemplo api get adopciones
-```javascript
-app.get('/adopciones', async (req, res) => {
-  try {
-    const pool = await poolPromise;
-    const result = await pool.request().query(`
-      SELECT ad.IdAdopcion, an.Nombre AS Animal, CONCAT(p.Nombre,' ',p.ApellidoPaterno) AS Adoptante,
-             ad.FechaSolicitud, ad.FechaResolucion, ad.EstadoAdopcion, ad.Observaciones
-      FROM Adopciones ad
-      JOIN Animales an   ON an.IdAnimal = ad.IdAnimal
-      JOIN Adoptantes p  ON p.IdAdoptante = ad.IdAdoptante
-      ORDER BY ad.IdAdopcion DESC`);
-    res.json({ datos: result.recordset });
-  } catch (err) { manejarError(res, err); }
-});
 ```
