@@ -1,7 +1,7 @@
 # ProyeSix - Refugio de Mascotas
 
 Aplicación web para administrar un refugio de mascotas: animales, adopciones y adoptantes.
-Node.js + Express en el servidor, SQL Server como base de datos y HTML/CSS/JavaScript en el navegador.
+Node.js + Express en el servidor, Supabase (PostgreSQL) como base de datos (listo para Vercel) y HTML/CSS/JavaScript en el navegador.
 
 ## Cómo correrlo
 
@@ -17,26 +17,27 @@ npm install
 ```
 
 ### 3. Crear su .env
-Crear un archivo `.env` en la raíz con los datos de **su** SQL Server (no se sube a Git):
+Crear un archivo `.env` en la raíz (puedes copiar `.env.example`, no se sube a Git) con la cadena de conexión de **Supabase** (en *Project Settings → Database → Connect → Connection String*, modo **Transaction pooler** o **Session pooler**):
 ```
-DB_SERVER=localhost
-DB_PORT=1433
-DB_NAME=RefugioMascotas
-DB_USER=sa
-DB_PASSWORD=password
+DATABASE_URL=postgresql://postgres.TU_PROJECT_REF:TU_PASSWORD@aws-0-REGION.pooler.supabase.com:6543/postgres
 PORT=3001
 ```
 
-### 4. Crear la base de datos
-Ejecutar en SQL Server, en este orden:
-1. El script de la maestra (crea la BD y las tablas).
-2. `proyecto_refugio.sql` (stored procedures y datos de prueba).
+### 4. Crear la base de datos en Supabase
+En el **SQL Editor** de Supabase, ejecutar en este orden:
+1. `schema_supabase.sql` (crea las tablas, llaves, índices y restricciones `CHECK`).
+2. `proyecto_refugio.sql` (crea los stored procedures en PL/pgSQL e inserta los datos de prueba).
 
-### 5. Iniciar el servidor
+### 5. Iniciar el servidor en local
 ```bash
 node index.js
 ```
 Abrir `http://localhost:3001`.
+
+### 6. Desplegar en Vercel
+1. Conectar el repositorio (o esta rama) en Vercel.
+2. En **Settings → Environment Variables**, agregar `DATABASE_URL` con la URL del pooler de Supabase.
+3. Desplegar (Vercel usa `vercel.json` y `api/index.js` automáticamente).
 
 ## Pantallas
 - [ ] Portada
