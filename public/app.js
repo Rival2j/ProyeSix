@@ -309,6 +309,49 @@ async function resolverAdopcion(id, resultado) {
   }
 }
 
+// Metodo POST para registrar un adoptante (stored procedure)
+async function registrarAdoptante(event) {
+  if (event) event.preventDefault();   // si el formulario es un <form>, evita que recargue la página
+
+  const valor = id => document.getElementById(id).value.trim();
+
+  const adoptante = {
+    nombre: valor('aNombre'),
+    apellidoPaterno: valor('aApPaterno'),
+    apellidoMaterno: valor('aApMaterno') || null,
+    telefono: valor('aTelefono'),
+    correo: valor('aCorreo') || null,
+    calle: valor('aCalle'),
+    numero: valor('aNumero'),
+    colonia: valor('aColonia'),
+    codigoPostal: valor('aCP'),
+    ciudad: valor('aCiudad'),
+    estado: valor('aEstado')
+  };
+
+  try {
+    const res = await fetch(adoptantesURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(adoptante)
+    });
+
+    const data = await res.json();
+
+    alert(data.mensaje);
+
+    if (res.ok) {
+      ['aNombre', 'aApPaterno', 'aApMaterno', 'aTelefono', 'aCorreo', 'aCalle',
+       'aNumero', 'aColonia', 'aCP', 'aCiudad', 'aEstado']
+        .forEach(id => document.getElementById(id).value = '');
+    }
+
+  } catch (error) {
+    alert("Error al registrar adoptante");
+    console.error(error);
+  }
+}
+
 function limpiarCampos(){
   document.getElementById('animalId').value = '';
   document.getElementById('nombre').value = '';
