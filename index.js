@@ -130,6 +130,28 @@ app.get('/animales', async(req,res) => {
   }catch(err){ manejarError(res,err);}
 });
 
+// api post (adoptantes)
+app.post('/adoptantes', async (req, res) => {
+  try {
+    const pool = await poolPromise;
+    const b = req.body;
+    await pool.request()
+      .input('Nombre', sql.VarChar(60), b.nombre)
+      .input('ApellidoPaterno', sql.VarChar(40), b.apellidoPaterno)
+      .input('ApellidoMaterno', sql.VarChar(40), b.apellidoMaterno || null)
+      .input('Telefono', sql.VarChar(15), b.telefono)
+      .input('Correo', sql.VarChar(100), b.correo || null)
+      .input('Calle', sql.VarChar(80), b.calle)
+      .input('Numero', sql.VarChar(12), b.numero)
+      .input('Colonia', sql.VarChar(60), b.colonia)
+      .input('CodigoPostal', sql.Char(5), b.codigoPostal)
+      .input('Ciudad', sql.VarChar(60), b.ciudad)
+      .input('Estado', sql.VarChar(60), b.estado)
+      .execute('sp_InsertarAdoptante');
+    res.status(201).json({ mensaje: 'Adoptante registrado correctamente' });
+  } catch (err) { manejarError(res, err, 'Revisa los datos: el teléfono, el código postal o el correo no tienen un formato válido.'); }
+});
+
 // Servidor
 const PUERTO = process.env.PORT || 3001;
 app.listen(PUERTO, () => console.log('Servidor en http://localhost:' + PUERTO));
