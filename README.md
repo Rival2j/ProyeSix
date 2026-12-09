@@ -74,9 +74,9 @@ Abrir `http://localhost:3001`.
 - [x] `DELETE /animales/:id`
 - [x] `GET /adopciones`
 - [x] `GET /adopciones/:id`
-- [ ] `POST /adopciones` (sp_RegistrarAdopcion)
-- [ ] `PUT /adopciones/:id` (sp_ResolverAdopcion)
-- [ ] `POST /adoptantes` (sp_InsertarAdoptante)
+- [x] `POST /adopciones` (sp_RegistrarAdopcion)
+- [x] `PUT /adopciones/:id` (sp_ResolverAdopcion)
+- [x] `POST /adoptantes` (sp_InsertarAdoptante)
 
 ### app.js (frontend)
 - [x] Variables del inicio (`apiURL`, `adopcionesURL`, `adoptantesURL`, `catalogos`)
@@ -105,8 +105,8 @@ Abrir `http://localhost:3001`.
 
 ### Base de datos
 - [x] Revisados SP 2 y SP 3
-- [ ] Revisar SP 1 (alta de animal)
-- [ ] Agregar `sp_InsertarAdoptante` a `proyecto_refugio.sql`
+- [x] Revisar SP 1 (alta de animal)
+- [x] Agregar `sp_InsertarAdoptante` a `proyecto_refugio.sql`
 - [ ] Todos los integrantes: script de la maestra y luego `proyecto_refugio.sql`
 
 ### Pruebas
@@ -118,6 +118,6 @@ Abrir `http://localhost:3001`.
 - [ ] Cada integrante lo prueba en su computadora
 
 ### Repositorio y entrega
-- [ ] `.gitignore` (node_modules y .env)
+- [x] `.gitignore` (node_modules y .env)
 - [ ] Carpeta de Drive con manual en PDF y DOCX
 - [ ] Video demo (12 a 15 min, con todos los integrantes)
