@@ -43,10 +43,8 @@ html {
 body {
    font-family: 'Fredoka', sans-serif;
    font-weight: 500;
-   background-color: var(--petroleo);
-   background-image:
-      radial-gradient(circle, rgba(255, 255, 255, 0.16) 2px, transparent 2.5px);
-   background-size: 28px 28px;
+   background:url("../img/fondo.png") center;
+   background-size: 190vh;
    color: var(--texto);
    min-height: 100vh;
    margin: 0;
