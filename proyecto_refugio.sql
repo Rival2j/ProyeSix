@@ -32,7 +32,7 @@ GO
 
 -- SP 2: registrar solicitud de adopcion (transaccion: inserta y reserva al animal)
 CREATE OR ALTER PROCEDURE sp_RegistrarAdopcion
-    @IdAnimal      INT,
+    @nombreAnimal      VARCHAR(40),
     @IdAdoptante   INT,
     @Observaciones VARCHAR(500) = NULL
 AS
@@ -40,13 +40,13 @@ BEGIN
     SET NOCOUNT ON;
     BEGIN TRY
         BEGIN TRAN;
-        IF NOT EXISTS (SELECT 1 FROM Animales WHERE IdAnimal = @IdAnimal AND Estado = 'DISPONIBLE')
+        IF NOT EXISTS (SELECT 1 FROM Animales WHERE Nombre = @nombreAnimal AND Estado = 'DISPONIBLE')
             THROW 50001, 'El animal no esta disponible para adopcion.', 1; --Error 50001, no se ejecuta nada, cae en el catch y hace rollback
             -- numero, mensaje, estado
         INSERT INTO Adopciones (IdAnimal, IdAdoptante, Observaciones)
-        VALUES (@IdAnimal, @IdAdoptante, @Observaciones);
+        VALUES ((select IdAnimal from Animales where Nombre = @nombreAnimal), @IdAdoptante, @Observaciones);
 
-        UPDATE Animales SET Estado = 'RESERVADO' WHERE IdAnimal = @IdAnimal;
+        UPDATE Animales SET Estado = 'RESERVADO' WHERE Nombre = @nombreAnimal;
         COMMIT;
     END TRY
     BEGIN CATCH
@@ -56,7 +56,6 @@ BEGIN
 END
 GO
 
-USE RefugioMascotas;
 -- SP 3: resolver adopcion (actualiza la adopcion y el estado del animal)
 CREATE OR ALTER PROCEDURE sp_ResolverAdopcion
     @IdAdopcion INT,
@@ -101,6 +100,53 @@ BEGIN
     END CATCH
 END
 GO
+
+-- SP 1: alta de Adoptantes
+CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
+    @Nombre          VARCHAR(60),
+    @ApellidoPaterno VARCHAR(40),
+    @ApellidoMaterno VARCHAR(40)  = NULL,
+    @Telefono        VARCHAR(15),
+    @Correo          VARCHAR(100) = NULL,
+    @Calle           VARCHAR(80),
+    @Numero          VARCHAR(12),
+    @Colonia         VARCHAR(60),
+    @CodigoPostal    CHAR(5),
+    @Ciudad          VARCHAR(60),
+    @Estado          VARCHAR(60)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO Adoptantes (Nombre, ApellidoPaterno, ApellidoMaterno, Telefono, Correo,
+                            Calle, Numero, Colonia, CodigoPostal, Ciudad, Estado)
+    VALUES (@Nombre, @ApellidoPaterno, @ApellidoMaterno, @Telefono, @Correo,
+            @Calle, @Numero, @Colonia, @CodigoPostal, @Ciudad, @Estado);
+END
+GO
+
+-- SP 4: alta de Adoptantes
+CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
+    @Nombre          VARCHAR(60),
+    @ApellidoPaterno VARCHAR(40),
+    @ApellidoMaterno VARCHAR(40)  = NULL,
+    @Telefono        VARCHAR(15),
+    @Correo          VARCHAR(100) = NULL,
+    @Calle           VARCHAR(80),
+    @Numero          VARCHAR(12),
+    @Colonia         VARCHAR(60),
+    @CodigoPostal    CHAR(5),
+    @Ciudad          VARCHAR(60),
+    @Estado          VARCHAR(60)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO Adoptantes (Nombre, ApellidoPaterno, ApellidoMaterno, Telefono, Correo,
+                            Calle, Numero, Colonia, CodigoPostal, Ciudad, Estado)
+    VALUES (@Nombre, @ApellidoPaterno, @ApellidoMaterno, @Telefono, @Correo,
+            @Calle, @Numero, @Colonia, @CodigoPostal, @Ciudad, @Estado);
+END
+GO
+
 
 /* ---------- DATOS DE PRUEBA (BD vacia, identities desde 1) ---------- */
 
@@ -187,7 +233,19 @@ INSERT INTO Jaulas (CodigoJaula, IdEspecie, Capacidad, Ubicacion, Caracteristica
 ('JP-15', 1, 5, 'Zona perros D', 'Techada', 'DISPONIBLE')
 GO
 
--- ---------- Animales (50 registros) ----------
+-- ---------- Animales (50+ registros) ----------
+INSERT INTO Animales (Nombre, IdEspecie, IdRaza, IdJaula, Sexo, FechaNacimiento, FechaIngreso, PesoKg, Tamano, Color, Estado) VALUES
+('Max',    1,1,1,'M','2022-03-10','2026-09-01',28.50,'GRANDE', 'Dorado',      'DISPONIBLE'),
+('Luna',   1,3,1,'H','2023-06-15','2026-09-10',12.30,'MEDIANO','Negro',       'DISPONIBLE'),
+('Rocky',  1,2,2,'M','2021-01-20','2026-08-15',32.00,'GRANDE', 'Cafe y negro','EN TRATAMIENTO'),
+('Canela', 1,3,2,'H','2024-02-05','2026-10-05', 8.40,'PEQUENO','Canela',      'DISPONIBLE'),
+('Toby',   1,NULL,2,'M','2025-05-01','2026-11-02',5.10,'PEQUENO','Blanco',    'CUARENTENA'),
+('Michi',  2,6,3,'H','2024-04-12','2026-09-20', 4.20,'PEQUENO','Gris',        'DISPONIBLE'),
+('Simba',  2,4,3,'M','2023-08-30','2026-10-12', 4.80,'MEDIANO','Crema',       'RESERVADO'),
+('Nala',   2,5,3,'H','2022-11-11','2026-07-25', 3.90,'PEQUENO','Blanco',      'DISPONIBLE'),
+('Sombra', 2,6,3,'M','2025-01-18','2026-11-10', 3.10,'PEQUENO','Negro',       'DISPONIBLE'),
+('Bruno',  1,1,NULL,'M','2020-09-09','2026-06-30',30.20,'GRANDE','Chocolate', 'ADOPTADO');
+
 INSERT INTO Animales (Nombre, IdEspecie, IdRaza, IdJaula, Sexo, FechaNacimiento, FechaIngreso, PesoKg, Tamano, Color, Estado, Observaciones) VALUES
 ('Coco', 1, 2, 2, 'M', '2026-07-28', '2026-11-02', 11.10, 'MEDIANO', 'Blanco', 'RESERVADO', NULL),
 ('Bella', 2, 6, 3, 'H', '2026-06-14', '2026-10-26', 2.70, 'PEQUENO', 'Cafe', 'EN TRATAMIENTO', 'En tratamiento veterinario'),
@@ -416,29 +474,4 @@ GO
 INSERT INTO ConsultasVeterinarias (IdAnimal, IdVeterinario, FechaConsulta, Motivo, Diagnostico, Tratamiento, PesoKg, ProximaConsulta) VALUES
 (3,1,'2026-11-25T10:00:00','Cojera pata trasera','Esguince leve','Reposo y antiinflamatorio',32.00,'2026-12-10'),
 (5,2,'2026-11-03T09:30:00','Revision de ingreso','Sin hallazgos','Desparasitacion',5.10,'2026-11-17');
-GO
-
--- agregar mas de ser necesario
-
--- SP 1: alta de Adoptantes
-CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
-    @Nombre          VARCHAR(60),
-    @ApellidoPaterno VARCHAR(40),
-    @ApellidoMaterno VARCHAR(40)  = NULL,
-    @Telefono        VARCHAR(15),
-    @Correo          VARCHAR(100) = NULL,
-    @Calle           VARCHAR(80),
-    @Numero          VARCHAR(12),
-    @Colonia         VARCHAR(60),
-    @CodigoPostal    CHAR(5),
-    @Ciudad          VARCHAR(60),
-    @Estado          VARCHAR(60)
-AS
-BEGIN
-    SET NOCOUNT ON;
-    INSERT INTO Adoptantes (Nombre, ApellidoPaterno, ApellidoMaterno, Telefono, Correo,
-                            Calle, Numero, Colonia, CodigoPostal, Ciudad, Estado)
-    VALUES (@Nombre, @ApellidoPaterno, @ApellidoMaterno, @Telefono, @Correo,
-            @Calle, @Numero, @Colonia, @CodigoPostal, @Ciudad, @Estado);
-END
 GO
