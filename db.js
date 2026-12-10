@@ -1,29 +1,28 @@
 require('dotenv').config();
-const sql = require('mssql');
+const { Pool, types } = require('pg');
 
-const config = {
-  server: process.env.DB_SERVER,
-  port: parseInt(process.env.DB_PORT),
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  options: {
-    encrypt: false,               // sin cifrado en local
-    trustServerCertificate: true  // necesario con SQL Server en Linux/local
-  },
-  pool: { max: 10, min: 0, idleTimeoutMillis: 30000 }
-};
+// Devolver columnas DATE (OID 1082) como 'YYYY-MM-DD' sin desfase por zona horaria
+types.setTypeParser(1082, val => val);
 
-// Se crea el pool una sola vez y se reutiliza
-const poolPromise = new sql.ConnectionPool(config)
-  .connect()
-  .then(pool => {
-    console.log('Conectado a SQL Server');
-    return pool;
-  })
-  .catch(err => {
-    console.error('Error de conexión:', err.message);
-    process.exit(1);
-  });
+const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+if (!connectionString) {
+  throw new Error('Falta la variable de entorno DATABASE_URL (o POSTGRES_URL) para conectar a Supabase.');
+}
+if (/^https?:\/\//i.test(connectionString)) {
+  throw new Error('DATABASE_URL debe ser la URI de PostgreSQL (postgresql://...), no una URL https:// de API.');
+}
 
-module.exports = { sql, poolPromise };
+const isLocal = /localhost|127\.0\.0\.1/.test(connectionString);
+
+const pool = new Pool({
+  connectionString,
+  ssl: isLocal ? false : { rejectUnauthorized: false },
+  max: 5,
+  idleTimeoutMillis: 30000
+});
+
+pool.on('error', err => {
+  console.error('Error inesperado en el pool de PostgreSQL:', err.message);
+});
+
+module.exports = { pool };
