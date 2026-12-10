@@ -125,7 +125,7 @@ app.put('/adopciones/:id', async (req, res) => {
     const pool = await poolPromise;
     await pool.request()
       .input('IdAdopcion', sql.Int, req.params.id)
-      .input('Resultado', sql.VarChar(15), req.body.resultado)
+      .input('ResultadoEstadoAdopcion', sql.VarChar(15), req.body.resultado)
       .execute('sp_ResolverAdopcion');
     res.json({ mensaje: 'Adopción actualizada: ' + req.body.resultado });
   } catch (err) { manejarError(res, err); }

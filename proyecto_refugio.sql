@@ -56,7 +56,7 @@ BEGIN
 END
 GO
 
-
+USE RefugioMascotas;
 -- SP 3: resolver adopcion (actualiza la adopcion y el estado del animal)
 CREATE OR ALTER PROCEDURE sp_ResolverAdopcion
     @IdAdopcion INT,
