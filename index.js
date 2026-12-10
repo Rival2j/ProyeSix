@@ -110,8 +110,9 @@ app.get('/adopciones/:id', async(req,res) => {
 app.post('/adopciones', async (req, res) => {
   try {
     const pool = await poolPromise;
+
     await pool.request()
-      .input('IdAnimal', sql.Int, req.body.idAnimal)
+      .input('nombreAnimal', sql.VarChar(40), req.body.nombreAnimal)
       .input('IdAdoptante', sql.Int, req.body.idAdoptante)
       .input('Observaciones', sql.VarChar(500), req.body.observaciones || null)
       .execute('sp_RegistrarAdopcion');
@@ -130,6 +131,7 @@ app.put('/adopciones/:id', async (req, res) => {
     res.json({ mensaje: 'Adopción actualizada: ' + req.body.resultado });
   } catch (err) { manejarError(res, err); }
 });
+
 // api get (animales por id)
 app.get('/animales/:id', async(req,res) => {
   try{
@@ -149,7 +151,7 @@ app.get('/animales', async(req,res) => {
     const {nombre,especie,sexo,estado,jaula} = req.query;
     const r = (await poolPromise).request();
     let where = '' // para concatenar los filtros/parametros 
-    if (nombre) { where += ' AND a.nombre like @nombre'; r.input('nombre',sql.VarChar(40), `%${nombre}%`);}
+    if (nombre) { where += ' AND a.nombre like @nombre'; r.input('nombre',sql.VarChar(40), `${nombre}%`);}
     if (especie) { where += ' AND a.IdEspecie = @especie'; r.input('especie', sql.TinyInt,parseInt(especie));}
     if (sexo) { where += ' AND a.Sexo = @sexo'; r.input('sexo',sql.Char(1), sexo); }
     if (estado) { where += ' And a.Estado = @estado'; r.input('estado',sql.VarChar(18), estado);}

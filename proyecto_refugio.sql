@@ -414,37 +414,11 @@ INSERT INTO Vacunacion (IdAnimal, IdVacuna, IdVeterinario, FechaAplicacion, Dosi
 GO
 -- ---------- ConsultasVeterinarias (50 registros) ----------
 INSERT INTO ConsultasVeterinarias (IdAnimal, IdVeterinario, FechaConsulta, Motivo, Diagnostico, Tratamiento, PesoKg, ProximaConsulta) VALUES
-(12, 3, '2026-11-08T08:30:00', 'Cojera', 'Esguince leve', 'Reposo y antiinflamatorio', 11.10, '2026-11-23'),
-(14, 5, '2026-11-02T09:00:00', 'Vomito y diarrea', 'Gastroenteritis leve', 'Dieta blanda e hidratacion', 2.70, '2026-11-18'),
-(16, 7, '2026-10-27T09:30:00', 'Revision de ingreso', 'Sin hallazgos', 'Vitaminas', 28.30, NULL),
-(18, 9, '2026-10-21T10:00:00', 'Control de peso', 'Peso adecuado', 'Ajuste de alimentacion', 4.40, '2026-11-08'),
-(20, 1, '2026-10-15T10:30:00', 'Problema en la piel', 'Dermatitis alergica', 'Shampoo medicado y antihistaminico', 7.50, '2026-11-03'),
-(22, 2, '2026-10-09T11:00:00', 'Herida superficial', 'Herida sin infeccion', 'Limpieza y antibiotico topico', 6.10, NULL),
-(24, 4, '2026-10-03T11:30:00', 'Desparasitacion', 'Parasitos intestinales', 'Antiparasitario oral', 17.70, '2026-10-24'),
-(26, 6, '2026-09-27T12:00:00', 'Seguimiento postoperatorio', 'Recuperacion favorable', 'Curaciones y reposo', 3.30, '2026-10-19'),
-(28, 8, '2026-09-21T12:30:00', 'Revision dental', 'Sarro dental leve', 'Limpieza dental', 34.90, NULL),
-(30, 3, '2026-09-15T13:00:00', 'Revision general', 'Sin hallazgos', 'Ninguno', 5.00, '2026-10-09'),
-(32, 5, '2026-09-09T13:30:00', 'Cojera', 'Esguince leve', 'Reposo y antiinflamatorio', 4.10, '2026-10-04'),
-(34, 7, '2026-09-03T14:00:00', 'Vomito y diarrea', 'Gastroenteritis leve', 'Dieta blanda e hidratacion', 6.70, NULL),
-(36, 9, '2026-08-28T14:30:00', 'Revision de ingreso', 'Sin hallazgos', 'Vitaminas', 23.30, '2026-09-24'),
-(38, 1, '2026-08-22T15:00:00', 'Control de peso', 'Peso adecuado', 'Ajuste de alimentacion', 3.90, '2026-09-19'),
-(40, 2, '2026-08-16T15:30:00', 'Problema en la piel', 'Dermatitis alergica', 'Shampoo medicado y antihistaminico', 40.50, NULL),
-(42, 4, '2026-08-10T16:00:00', 'Herida superficial', 'Herida sin infeccion', 'Limpieza y antibiotico topico', 4.10, '2026-09-09'),
-(44, 6, '2026-08-04T16:30:00', 'Desparasitacion', 'Parasitos intestinales', 'Antiparasitario oral', 10.70, '2026-09-04'),
-(46, 8, '2026-07-29T17:00:00', 'Seguimiento postoperatorio', 'Recuperacion favorable', 'Curaciones y reposo', 7.30, NULL),
-(48, 3, '2026-07-23T17:30:00', 'Revision dental', 'Sarro dental leve', 'Limpieza dental', 15.90, '2026-08-25'),
-(50, 5, '2026-06-27T08:00:00', 'Revision general', 'Sin hallazgos', 'Ninguno', 3.00, '2026-07-31'),
-(52, 7, '2026-06-21T08:30:00', 'Cojera', 'Esguince leve', 'Reposo y antiinflamatorio', 30.10, NULL),
-(2, 9, '2026-06-15T09:00:00', 'Vomito y diarrea', 'Gastroenteritis leve', 'Dieta blanda e hidratacion', 4.70, '2026-07-21'),
-(4, 1, '2026-06-09T09:30:00', 'Revision de ingreso', 'Sin hallazgos', 'Vitaminas', 7.30, '2026-07-16'),
-(6, 2, '2026-06-03T10:00:00', 'Control de peso', 'Peso adecuado', 'Ajuste de alimentacion', 7.90, NULL),
-(8, 4, '2026-05-28T10:30:00', 'Problema en la piel', 'Dermatitis alergica', 'Shampoo medicado y antihistaminico', 21.50, '2026-07-06'),
-(10, 6, '2026-05-22T11:00:00', 'Herida superficial', 'Herida sin infeccion', 'Limpieza y antibiotico topico', 3.60, '2026-07-01'),
-(12, 8, '2026-05-16T11:30:00', 'Desparasitacion', 'Parasitos intestinales', 'Antiparasitario oral', 36.70, NULL),
-(14, 3, '2026-05-10T12:00:00', 'Seguimiento postoperatorio', 'Recuperacion favorable', 'Curaciones y reposo', 5.30, '2026-06-21'),
-(16, 5, '2026-05-04T12:30:00', 'Revision dental', 'Sarro dental leve', 'Limpieza dental', 4.90, '2026-06-16'),
-(18, 7, '2026-04-28T13:00:00', 'Revision general', 'Sin hallazgos', 'Ninguno', 6.00, NULL);
+(3,1,'2026-11-25T10:00:00','Cojera pata trasera','Esguince leve','Reposo y antiinflamatorio',32.00,'2026-12-10'),
+(5,2,'2026-11-03T09:30:00','Revision de ingreso','Sin hallazgos','Desparasitacion',5.10,'2026-11-17');
 GO
+
+-- agregar mas de ser necesario
 
 -- SP 1: alta de Adoptantes
 CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
