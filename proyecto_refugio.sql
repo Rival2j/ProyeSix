@@ -161,9 +161,7 @@ INSERT INTO ConsultasVeterinarias (IdAnimal, IdVeterinario, FechaConsulta, Motiv
 (5,2,'2026-11-03T09:30:00','Revision de ingreso','Sin hallazgos','Desparasitacion',5.10,'2026-11-17');
 GO
 
--- agregar mas de ser necesario
-
--- SP 1: alta de Adoptantes
+-- SP 4: alta de Adoptantes
 CREATE OR ALTER PROCEDURE sp_InsertarAdoptante
     @Nombre          VARCHAR(60),
     @ApellidoPaterno VARCHAR(40),
@@ -184,4 +182,3 @@ BEGIN
     VALUES (@Nombre, @ApellidoPaterno, @ApellidoMaterno, @Telefono, @Correo,
             @Calle, @Numero, @Colonia, @CodigoPostal, @Ciudad, @Estado);
 END
-GO

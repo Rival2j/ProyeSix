@@ -5,7 +5,7 @@
 
 /* ---------- Variables ---------- */
 :root {
-   --naranja: #FF6B33;
+   --dorado: #FFD700;
    --naranja-claro: #FF8C5A;
    --rojo: #E54021;
    --rojo-oscuro: #C8321A;
@@ -61,7 +61,7 @@ h3 {
 }
 
 header {
-   background-color: var(--naranja);
+   background-color: var(--dorado);
    border-bottom: var(--borde);
    box-shadow: 0 4px 0 var(--azul-oscuro);
    margin: 0;
@@ -101,7 +101,7 @@ section h2 {
    margin: 0 0 16px;
    color: var(--rojo-oscuro);
    font-size: 1.6rem;
-   border-bottom: 4px dashed var(--naranja);
+   border-bottom: 4px dashed var(--dorado);
    padding-bottom: 8px;
 }
 
@@ -120,7 +120,7 @@ section h2 {
 .formulario h3 {
    grid-column: 1 / -1;
    margin: 0;
-   color: var(--naranja);
+   color: var(--dorado);
    font-size: 1.2rem;
    -webkit-text-stroke: 0;
 }
@@ -160,7 +160,7 @@ select:focus,
 textarea:focus {
    outline: none;
    background-color: #FFFDE8;
-   box-shadow: 3px 3px 0 var(--naranja);
+   box-shadow: 3px 3px 0 var(--dorado);
 }
 
 textarea {
@@ -251,7 +251,7 @@ button.secundario:hover {
    font-weight: 700;
    color: var(--texto-suave);
    background-color: var(--crema-suave);
-   border: 3px dashed var(--naranja);
+   border: 3px dashed var(--dorado);
    border-radius: 14px;
    padding: 24px;
 }
