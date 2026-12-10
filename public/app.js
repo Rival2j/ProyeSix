@@ -208,7 +208,7 @@ async function getAdopciones() {
     const adopciones = (await resAdop.json()).datos;
     const disponibles = (await resDisp.json()).datos;
 
-    llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
+    //llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
 
     const adopcionesDiv = document.getElementById('adopciones');
     adopcionesDiv.innerHTML = '';
@@ -254,10 +254,10 @@ async function getAdopciones() {
 // Metodo POST para registrar una solicitud de adopcion (stored procedure)
 async function registrarAdopcion() {
 
-  const idAnimal = parseInt(document.getElementById('adAnimal').value);
+  const nombreAnimal = document.getElementById('adAnimal').value.trim();
   const idAdoptante = parseInt(document.getElementById('adAdoptante').value);
 
-  if (isNaN(idAnimal) || isNaN(idAdoptante)) {
+  if (nombreAnimal == '' || isNaN(idAdoptante)) {
     alert("Selecciona un animal disponible y un adoptante.");
     return;
   }
@@ -267,7 +267,7 @@ async function registrarAdopcion() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        idAnimal,
+	nombreAnimal,
         idAdoptante,
         observaciones: document.getElementById('adObs').value.trim()
       })
