@@ -13,10 +13,11 @@ body.portada {
   position: relative;
   height: 100%;
   max-width: none;
-  padding: 30px;
+  padding: 0px;
   display: flex;
   justify-content: flex-end;  
   align-items: flex-end;      
+
 }
 
 /* animalitos */
@@ -54,8 +55,10 @@ body.portada {
   transform: scale(1.1);
 }
 
+
 .boton-info {
   width: 200px;
+  margin: 0 -20px -20px 0;
 }
 
 .boton-info img {
@@ -75,3 +78,4 @@ body.portada {
 .boton-info:hover .encima {
   display: block;
 }
+
