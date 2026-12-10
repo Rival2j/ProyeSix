@@ -13,7 +13,10 @@ body.portada {
   position: relative;
   height: 100%;
   max-width: none;
-  padding: 0;
+  padding: 30px;
+  display: flex;
+  justify-content: flex-end;  
+  align-items: flex-end;      
 }
 
 /* animalitos */
@@ -36,11 +39,11 @@ body.portada {
 /* boton */
 .boton-entrar {
   position: absolute;
-  top: 30px;
+  top: 70px;
   left: 0;
   right: 0;
   margin: 0 auto;
-  width: 360px;
+  width: 460px;
 }
 
 .boton-entrar img {
@@ -49,4 +52,26 @@ body.portada {
 
 .boton-entrar:hover {
   transform: scale(1.1);
+}
+
+.boton-info {
+  width: 200px;
+}
+
+.boton-info img {
+  display: block;
+  width: 100%;
+}
+
+/* infu-1 */
+.boton-info .encima {
+  display: none;
+}
+
+/* infu-2 */
+.boton-info:hover .normal {
+  display: none;
+}
+.boton-info:hover .encima {
+  display: block;
 }

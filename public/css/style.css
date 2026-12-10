@@ -34,17 +34,27 @@ html {
    padding: 0;
    margin: 0;
    height: 100%;
+   cursor: url("../img/img-cursor/pata.png"), auto;
 }
 
 * {
    box-sizing: border-box;
 }
 
+/* CURSOR */
+
+a,
+button,
+select,
+label {
+  cursor: url("../img/img-cursor/garra.png"), pointer;
+}
+
+
 body {
    font-family: 'Fredoka', sans-serif;
    font-weight: 500;
-   background:url("../img/fondo.png") center;
-   background-size: 190vh;
+   background:url("../img/fondo.png") center / cover;
    color: var(--texto);
    min-height: 100vh;
    margin: 0;
@@ -183,7 +193,6 @@ button {
    border: 3px solid var(--azul-oscuro);
    border-radius: 12px;
    padding: 8px 18px;
-   cursor: pointer;
    box-shadow: var(--sombra-chica);
    transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
 }
@@ -391,3 +400,5 @@ button.secundario:hover {
    background-color: #9FD3E4;
    color: #0B3C5D;
 }
+
+
