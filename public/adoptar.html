@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Refugio de Mascotas</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/buscar.css">
+    </head>
+    <body class="buscar">
+        <main class="contenido-buscar">
+        
+            <img src="../img/logo.png" alt="Logo del refugio" class="logo">
+
+            <section class="navegacion"> 
+                <a href="menu.html" class="volver">
+                <img src="../img/img-botones/volver.png" alt="Volver al Menu">
+                </a>
+
+                <a href="registro.html" class="opcion">
+                    <img src="../img/img-botones/registro.png" alt="Registro de adoptantes">
+
+                </a>
+
+                <a href="adoptar.html" class="opcion">
+                    <img src="../img/img-botones/adoptar.png" alt="Adoptar una Mascota">
+                </a>
+
+                <a href="mascotas.html" class="opcion">
+                    <img src="../img/img-botones/mascotas.png" alt="Registro de mascotas">
+                </a>
+            </section>
+            
+            <!-- ==================== ADOPCIONES ==================== -->
+            <section class = "registrar-adopcion">
+            
+                <section id="seccion-adopciones">
+                    <h2>Adopciones</h2>
+
+                    <div class="formulario">
+                        <h3>Registrar solicitud</h3>
+
+                        <div class="campo">
+                            <label for="adAnimal">Animal disponible</label>
+                            <select id="adAnimal"></select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="adAdoptante">Adoptante</label>
+                            <select id="adAdoptante"></select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="adObs">Observaciones</label>
+                            <textarea id="adObs" rows="2" maxlength="500"></textarea>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button onclick="registrarAdopcion()">Registrar solicitud</button>
+                        </div>
+                    </div>
+
+                    <!-- Aquí app.js dibuja las tarjetas de las adopciones -->
+                    <div id="adopciones" class="lista"></div>
+                </section>
+            </section>
+        </main>
+        <script src="app.js"></script>
+    </body>
+</html>
