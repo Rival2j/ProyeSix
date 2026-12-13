@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Refugio de Mascotas</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/buscar.css">
+    </head>
+    <body class="buscar">
+        <main class="contenido-buscar">
+        
+            <img src="../img/logo.png" alt="Logo del refugio" class="logo">
+
+            <section class="navegacion"> 
+                <a href="menu.html" class="volver">
+                <img src="../img/img-botones/volver.png" alt="Volver al Menu">
+                </a>
+
+                <a href="registro.html" class="opcion">
+                    <img src="../img/img-botones/registro.png" alt="Registro de adoptantes">
+
+                </a>
+
+                <a href="adoptar.html" class="opcion">
+                    <img src="../img/img-botones/adoptar.png" alt="Adoptar una Mascota">
+                </a>
+
+                <a href="mascotas.html" class="opcion">
+                    <img src="../img/img-botones/mascotas.png" alt="Registro de mascotas">
+                </a>
+            </section>
+
+
+            <section class = "buscar-mascotas">
+                <!-- Consulta dinámica: 5 filtros que se pueden combinar -->
+                <div class="filtros">
+                    <h3>Consulta dinámica</h3>
+
+                    <div class="campo">
+                        <label for="fNombre">Nombre</label>
+                        <input type="text" id="fNombre" placeholder="Contiene...">
+                    </div>
+
+                    <div class="campo">
+                        <label for="fEspecie">Especie</label>
+                        <select id="fEspecie"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fSexo">Sexo</label>
+                        <select id="fSexo">
+                            <option value="">Todos</option>
+                            <option value="M">Macho</option>
+                            <option value="H">Hembra</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fEstado">Estado</label>
+                        <select id="fEstado">
+                <option value="">No especificado</option>
+                <option value="DISPONIBLE">Disponible</option>
+                <option value="RESERVADO">Reservado</option>
+                <option value="ADOPTADO">Adoptado</option>
+                <option value="EN TRATAMIENTO">En tratamiento</option>
+                <option value="CUARENTENA">Cuarentena</option>
+                <option value="OBSERVACION">Observación</option>
+                <option value="FALLECIDO">Fallecido</option>
+                </select>
+
+                    </div>
+
+                    <div class="campo">
+                        <label for="fJaula">Jaula</label>
+                        <select id="fJaula"></select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button onclick="getAnimales()">Buscar</button>
+                        <button onclick="limpiarFiltros()">Limpiar filtros</button>
+                    </div>
+                </div>
+
+                <!-- Aquí app.js dibuja las tarjetas de los animales -->
+                <div id="animales" class="lista"></div>
+            
+            </section>    
+        </main>
+    </body>
+</html>
