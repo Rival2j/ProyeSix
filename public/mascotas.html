@@ -7,112 +7,115 @@
         <link rel="stylesheet" href="css/mascotas.css">
     </head>
     <body class="mascotas">
-    <main class="contenido-mascotas">
-       
-        <section class="navegacion"> 
-            <a href="menu.html" class="volver">
-            <img src="../img/img-botones/volver.png" alt="Volver al Menu">
-            </a>
+        <main class="contenido-mascotas">
+            
+            <img src="../img/logo.png" alt="Logo del refugio" class="logo">
 
-            <a href="registro.html" class="opcion">
-                <img src="../img/img-botones/registro.png" alt="Registro de adoptantes">
+            <section class="navegacion"> 
+                <a href="menu.html" class="volver">
+                <img src="../img/img-botones/volver.png" alt="Volver al Menu">
+                </a>
 
-            </a>
+                <a href="registro.html" class="opcion">
+                    <img src="../img/img-botones/registro.png" alt="Registro de adoptantes">
 
-            <a href="buscar.html" class="opcion">
-                <img src="../img/img-botones/buscar.png" alt="Buscar Mascotas">
-            </a>
+                </a>
 
-            <a href="adoptar.html" class="opcion">
-                <img src="../img/img-botones/adoptar.png" alt="Adoptar una Mascota">
-            </a>
+                <a href="buscar.html" class="opcion">
+                    <img src="../img/img-botones/buscar.png" alt="Buscar Mascotas">
+                </a>
 
-        </section>
+                <a href="adoptar.html" class="opcion">
+                    <img src="../img/img-botones/adoptar.png" alt="Adoptar una Mascota">
+                </a>
 
-        <section class="registro-mascotas">
-                
-            <div class="formulario">
-                <h3>Datos del animal</h3>
+            </section>
 
-                <input type="hidden" id="animalId">
+            
+            <section class="registro-mascotas">
+                    
+                <div class="formulario">
+                    <h3>Datos del animal</h3>
 
-                <div class="campo">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" maxlength="40">
+                    <input type="hidden" id="animalId">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" maxlength="40">
+                    </div>
+
+                    <div class="campo">
+                        <label for="especie">Especie</label>
+                        <select id="especie" onchange="actualizarDependientes()"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="raza">Raza</label>
+                        <select id="raza"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="jaula">Jaula</label>
+                        <select id="jaula"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo">
+                            <option value="M">Macho</option>
+                            <option value="H">Hembra</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fnac">Fecha de nacimiento</label>
+                        <input type="date" id="fnac">
+                    </div>
+
+                    <div class="campo">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" id="peso" step="0.01" min="0.1" max="150">
+                    </div>
+
+                    <div class="campo">
+                        <label for="tamano">Tamaño</label>
+                        <select id="tamano">
+                            <option value="">(sin definir)</option>
+                            <option value="PEQUENO">Pequeño</option>
+                            <option value="MEDIANO">Mediano</option>
+                            <option value="GRANDE">Grande</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="color">Color</label>
+                        <input type="text" id="color" maxlength="40">
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <select id="estado">
+                <option value="DISPONIBLE">Disponible</option>
+                <option value="RESERVADO">Reservado</option>
+                <option value="ADOPTADO">Adoptado</option>
+                <option value="EN TRATAMIENTO">En tratamiento</option>
+                <option value="CUARENTENA">Cuarentena</option>
+                <option value="OBSERVACION">Observación</option>
+                <option value="FALLECIDO">Fallecido</option>
+                </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="obs">Observaciones</label>
+                        <textarea id="obs" rows="2" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button id="btnGuardar" onclick="guardarAnimal()">Registrar Animal</button>
+                        <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">Cancelar</button>
+                    </div>
                 </div>
-
-                <div class="campo">
-                    <label for="especie">Especie</label>
-                    <select id="especie" onchange="actualizarDependientes()"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="raza">Raza</label>
-                    <select id="raza"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="jaula">Jaula</label>
-                    <select id="jaula"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="sexo">Sexo</label>
-                    <select id="sexo">
-                        <option value="M">Macho</option>
-                        <option value="H">Hembra</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="fnac">Fecha de nacimiento</label>
-                    <input type="date" id="fnac">
-                </div>
-
-                <div class="campo">
-                    <label for="peso">Peso (kg)</label>
-                    <input type="number" id="peso" step="0.01" min="0.1" max="150">
-                </div>
-
-                <div class="campo">
-                    <label for="tamano">Tamaño</label>
-                    <select id="tamano">
-                        <option value="">(sin definir)</option>
-                        <option value="PEQUENO">Pequeño</option>
-                        <option value="MEDIANO">Mediano</option>
-                        <option value="GRANDE">Grande</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="color">Color</label>
-                    <input type="text" id="color" maxlength="40">
-                </div>
-
-                <div class="campo">
-                    <label for="estado">Estado</label>
-                    <select id="estado">
-		      <option value="DISPONIBLE">Disponible</option>
-		      <option value="RESERVADO">Reservado</option>
-		      <option value="ADOPTADO">Adoptado</option>
-		      <option value="EN TRATAMIENTO">En tratamiento</option>
-		      <option value="CUARENTENA">Cuarentena</option>
-		      <option value="OBSERVACION">Observación</option>
-		      <option value="FALLECIDO">Fallecido</option>
-		    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="obs">Observaciones</label>
-                    <textarea id="obs" rows="2" maxlength="500"></textarea>
-                </div>
-
-                <div class="form-buttons">
-                    <button id="btnGuardar" onclick="guardarAnimal()">Registrar Animal</button>
-                    <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">Cancelar</button>
-                </div>
-            </div>
-        </section>
-    </main>
+            </section>
+        </main>
     </body>
 </html>
