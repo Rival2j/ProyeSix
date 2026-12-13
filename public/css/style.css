@@ -26,6 +26,8 @@
    --borde: 3px solid var(--azul-oscuro);
    --sombra: 4px 4px 0 var(--azul-oscuro);
    --sombra-chica: 3px 3px 0 var(--azul-oscuro);
+   --caja: #F5D79E;
+
 }
 
 /* ---------- Pagina ---------- */
