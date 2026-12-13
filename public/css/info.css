@@ -1,4 +1,23 @@
 
+.contenido {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* botones de navegación */
+.contenido a { position: absolute; }
+
+.contenido a img {
+  position: static;   /* anula el absolute de .contenido img */
+  display: block;
+  width: 100%;
+}
+
+
 .contenido section {
   position: relative;
   background: none;
@@ -38,3 +57,11 @@ body.informacion {
 
 .espiral       { left: 1%;  top: 55%; width: 35%; }
 .mancharoja_der { right: 0; bottom: 0; width: 85%; }
+
+
+
+.volver    { left: 20px;  top: 20px;    width: 100px; }
+.siguiente { right: 30px; bottom: 30px; width: 160px; }
+
+.volver:hover,
+.siguiente:hover { transform: scale(1.1); }

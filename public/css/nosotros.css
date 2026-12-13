@@ -1,0 +1,14 @@
+/* espejo de informacion */
+.espejo .contenido { flex-direction: row-reverse; }
+
+.espejo .manchaAzul     { left: auto; right: 13%; transform: scaleX(-1); }
+.espejo .manchitaSup    { left: auto; right: 19%; }
+.espejo .manchitaInf    { left: auto; right: 65%; }
+.espejo .perroYgato     { left: auto; right: 28%; }
+
+.espejo .espiral        { left: auto; right: 1%; transform: scaleX(-1); }
+.espejo .mancharoja_der { right: auto; left: 0; transform: scaleX(-1); }
+
+/* botones en las esquinas opuestas */
+.espejo .volver    { left: auto; right: 20px; }
+.espejo .siguiente { right: auto; left: 30px; }
