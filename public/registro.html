@@ -4,190 +4,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Refugio de Mascotas</title>
+    <title>Registro de Adoptantes | Refugio de Mascotas</title>
     <link rel="icon" href="favico.ico">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pantallas.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favico.ico">
 </head>
 
-<body>
+<body class="pantalla registro">
+    <main class="contenido-registro">
 
-    <header>
-        <h1>Refugio de Mascotas</h1>
-    </header>
+        <img src="img/logo.png" alt="Logo del refugio" class="logo">
 
-    <main>
+        <section class="navegacion">
+            <a href="menu.html" class="volver">
+                <img src="img/img-botones/volver.png" alt="Volver al Menú">
+            </a>
 
-        <!-- ==================== ANIMALES ==================== -->
-        <section id="seccion-animales">
-            <h2>Animales</h2>
+            <a href="mascotas.html" class="opcion">
+                <img src="img/img-botones/mascotas.png" alt="Registro de mascotas">
+            </a>
 
-            <!-- Formulario de alta / modificación -->
-            <div class="formulario">
-                <h3>Datos del animal</h3>
+            <a href="buscar.html" class="opcion">
+                <img src="img/img-botones/buscar.png" alt="Buscar Mascotas">
+            </a>
 
-                <input type="hidden" id="animalId">
-
-                <div class="campo">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" maxlength="40">
-                </div>
-
-                <div class="campo">
-                    <label for="especie">Especie</label>
-                    <select id="especie" onchange="actualizarDependientes()"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="raza">Raza</label>
-                    <select id="raza"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="jaula">Jaula</label>
-                    <select id="jaula"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="sexo">Sexo</label>
-                    <select id="sexo">
-                        <option value="M">Macho</option>
-                        <option value="H">Hembra</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="fnac">Fecha de nacimiento</label>
-                    <input type="date" id="fnac">
-                </div>
-
-                <div class="campo">
-                    <label for="peso">Peso (kg)</label>
-                    <input type="number" id="peso" step="0.01" min="0.1" max="150">
-                </div>
-
-                <div class="campo">
-                    <label for="tamano">Tamaño</label>
-                    <select id="tamano">
-                        <option value="">(sin definir)</option>
-                        <option value="PEQUENO">Pequeño</option>
-                        <option value="MEDIANO">Mediano</option>
-                        <option value="GRANDE">Grande</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="color">Color</label>
-                    <input type="text" id="color" maxlength="40">
-                </div>
-
-                <div class="campo">
-                    <label for="estado">Estado</label>
-                    <select id="estado">
-		      <option value="DISPONIBLE">Disponible</option>
-		      <option value="RESERVADO">Reservado</option>
-		      <option value="ADOPTADO">Adoptado</option>
-		      <option value="EN TRATAMIENTO">En tratamiento</option>
-		      <option value="CUARENTENA">Cuarentena</option>
-		      <option value="OBSERVACION">Observación</option>
-		      <option value="FALLECIDO">Fallecido</option>
-		    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="obs">Observaciones</label>
-                    <textarea id="obs" rows="2" maxlength="500"></textarea>
-                </div>
-
-                <div class="form-buttons">
-                    <button id="btnGuardar" onclick="guardarAnimal()">Registrar Animal</button>
-                    <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">Cancelar</button>
-                </div>
-            </div>
-
-            <!-- Consulta dinámica: 5 filtros que se pueden combinar -->
-            <div class="filtros">
-                <h3>Consulta dinámica</h3>
-
-                <div class="campo">
-                    <label for="fNombre">Nombre</label>
-                    <input type="text" id="fNombre" placeholder="Contiene...">
-                </div>
-
-                <div class="campo">
-                    <label for="fEspecie">Especie</label>
-                    <select id="fEspecie"></select>
-                </div>
-
-                <div class="campo">
-                    <label for="fSexo">Sexo</label>
-                    <select id="fSexo">
-                        <option value="">Todos</option>
-                        <option value="M">Macho</option>
-                        <option value="H">Hembra</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="fEstado">Estado</label>
-                    <select id="fEstado">
-		      <option value="">No especificado</option>
-		      <option value="DISPONIBLE">Disponible</option>
-		      <option value="RESERVADO">Reservado</option>
-		      <option value="ADOPTADO">Adoptado</option>
-		      <option value="EN TRATAMIENTO">En tratamiento</option>
-		      <option value="CUARENTENA">Cuarentena</option>
-		      <option value="OBSERVACION">Observación</option>
-		      <option value="FALLECIDO">Fallecido</option>
-		    </select>
-
-                </div>
-
-                <div class="campo">
-                    <label for="fJaula">Jaula</label>
-                    <select id="fJaula"></select>
-                </div>
-
-                <div class="form-buttons">
-                    <button onclick="getAnimales()">Buscar</button>
-                    <button onclick="limpiarFiltros()">Limpiar filtros</button>
-                </div>
-            </div>
-
-            <!-- Aquí app.js dibuja las tarjetas de los animales -->
-            <div id="animales" class="lista"></div>
+            <a href="adoptar.html" class="opcion">
+                <img src="img/img-botones/adoptar.png" alt="Adoptar una Mascota">
+            </a>
         </section>
 
+        <section class="caja registro-adoptantes">
+            <h2>Registro de Adoptantes</h2>
 
-        <!-- ==================== ADOPCIONES ==================== -->
-        <section id="seccion-adopciones">
-            <h2>Adopciones</h2>
-
-            <div class="formulario">
-                <h3>Registrar solicitud</h3>
+            <form class="formulario" onsubmit="registrarAdoptante(event)">
+                <h3>Datos personales</h3>
 
                 <div class="campo">
-                    <label for="adAnimal">Animal disponible</label>
-                    <select id="adAnimal"></select>
+                    <label for="aNombre">Nombre</label>
+                    <input type="text" id="aNombre" maxlength="60" required>
                 </div>
 
                 <div class="campo">
-                    <label for="adAdoptante">Adoptante</label>
-                    <select id="adAdoptante"></select>
+                    <label for="aApPaterno">Apellido paterno</label>
+                    <input type="text" id="aApPaterno" maxlength="40" required>
                 </div>
 
                 <div class="campo">
-                    <label for="adObs">Observaciones</label>
-                    <textarea id="adObs" rows="2" maxlength="500"></textarea>
+                    <label for="aApMaterno">Apellido materno</label>
+                    <input type="text" id="aApMaterno" maxlength="40">
+                </div>
+
+                <div class="campo">
+                    <label for="aTelefono">Teléfono</label>
+                    <input type="tel" id="aTelefono" maxlength="15" pattern="[0-9+() -]{10,15}" placeholder="10 a 15 dígitos" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aCorreo">Correo electrónico</label>
+                    <input type="email" id="aCorreo" maxlength="100" placeholder="ejemplo@correo.com">
+                </div>
+
+                <h3>Domicilio</h3>
+
+                <div class="campo">
+                    <label for="aCalle">Calle</label>
+                    <input type="text" id="aCalle" maxlength="80" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aNumero">Número</label>
+                    <input type="text" id="aNumero" maxlength="12" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aColonia">Colonia</label>
+                    <input type="text" id="aColonia" maxlength="60" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aCP">Código postal</label>
+                    <input type="text" id="aCP" maxlength="5" pattern="[0-9]{5}" placeholder="5 dígitos" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aCiudad">Ciudad</label>
+                    <input type="text" id="aCiudad" maxlength="60" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aEstado">Estado</label>
+                    <input type="text" id="aEstado" maxlength="60" required>
                 </div>
 
                 <div class="form-buttons">
-                    <button onclick="registrarAdopcion()">Registrar solicitud</button>
+                    <button type="submit">Registrar Adoptante</button>
+                    <button type="reset">Limpiar</button>
                 </div>
-            </div>
-
-            <!-- Aquí app.js dibuja las tarjetas de las adopciones -->
-            <div id="adopciones" class="lista"></div>
+            </form>
         </section>
 
     </main>

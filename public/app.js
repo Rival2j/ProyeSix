@@ -10,12 +10,16 @@ function sanitize(texto){
 // ponerle las opciones al select
 function llenarSelect(id,items,valor,texto,primera) {
   const select = document.getElementById(id);
+  if (!select) return;
 
   select.innerHTML = (primera !== undefined ? `<option value="">${primera}</option>` : '') + items.map( i => `<option value="${sanitize(i[valor])}">${sanitize(i[texto])}</option>`).join('');
 }
 
 // llenar razas, especies, jaulas ...
 async function cargarCatalogos() {
+  const idsCatalogos = ['fEspecie', 'fJaula', 'especie', 'adAdoptante'];
+  if (!idsCatalogos.some(id => document.getElementById(id))) return;
+
   try {
     const res = await fetch('/catalogos');
     const data = await res.json();
@@ -37,24 +41,33 @@ async function cargarCatalogos() {
 
 // Raza y jaula dependen de la especie elegida
 function actualizarDependientes(idRaza = '',idJaula = ''){
-  const idEspecie = parseInt(document.getElementById('especie').value);
+  const selectEspecie = document.getElementById('especie');
+  if (!selectEspecie) return;
+
+  const idEspecie = parseInt(selectEspecie.value);
 
   llenarSelect('raza', catalogos.razas.filter(r => r.IdEspecie === idEspecie), 'IdRaza', 'NombreRaza', '(sin raza)');
   llenarSelect('jaula', catalogos.jaulas.filter(j => j.IdEspecie === idEspecie), 'IdJaula', 'CodigoJaula', '(sin jaula)');
 
-  document.getElementById('raza').value = idRaza ?? '';
-  document.getElementById('jaula').value = idJaula ?? '';
+  const selectRaza = document.getElementById('raza');
+  const selectJaula = document.getElementById('jaula');
+  if (selectRaza) selectRaza.value = idRaza ?? '';
+  if (selectJaula) selectJaula.value = idJaula ?? '';
 
 }
 
 async function getAnimales(){
+  const animalesDiv = document.getElementById('animales');
+  if (!animalesDiv) return;
+
   try {
     const filtros = {nombre: 'fNombre', especie: 'fEspecie', sexo: 'fSexo', estado: 'fEstado', jaula: 'fJaula'}; // del html
     const params = new URLSearchParams();
 
     // agregar solo los filtros que el usuario puso
     for(const [clave, id] of Object.entries(filtros)){
-      const valor = document.getElementById(id).value.trim();
+      const el = document.getElementById(id);
+      const valor = el ? el.value.trim() : '';
       if(valor) params.set(clave,valor);
     }
 
@@ -62,7 +75,6 @@ async function getAnimales(){
     const data = await res.json();
     if (!res.ok) throw new Error(data.mensaje || 'Error al consultar animales');
 
-    const animalesDiv = document.getElementById('animales');
     animalesDiv.innerHTML = '';
 
     if(data.datos.length === 0) {
@@ -172,9 +184,15 @@ async function eliminarAnimal(id) {
 
 // Metodo para consultar animales por ID para la actualizacion
 async function actualizarAnimal(id) {
+  if (!document.getElementById('animalId')) {
+    window.location.href = `mascotas.html?id=${encodeURIComponent(id)}`;
+    return;
+  }
+
   try {
     const res = await fetch(`${apiURL}/${id}`);
     const animal = await res.json();
+    if (!res.ok) throw new Error(animal.mensaje || 'Error al cargar animal');
 
     document.getElementById('animalId').value = animal.IdAnimal;
     document.getElementById('nombre').value = animal.Nombre;
@@ -194,7 +212,7 @@ async function actualizarAnimal(id) {
     window.scrollTo(0, 0);
 
   } catch (error) {
-    alert("Error al cargar animal");
+    alert(error.message || "Error al cargar animal");
     console.error(error);
   }
 }
@@ -203,6 +221,10 @@ async function actualizarAnimal(id) {
 
 // Metodo GET para obtener las adopciones y los animales disponibles
 async function getAdopciones() {
+  const adopcionesDiv = document.getElementById('adopciones');
+  const adAnimalSelect = document.getElementById('adAnimal');
+  if (!adopcionesDiv && !adAnimalSelect) return;
+
   try {
     const [resAdop, resDisp] = await Promise.all([
       fetch(adopcionesURL),
@@ -217,7 +239,7 @@ async function getAdopciones() {
 
     llenarSelect('adAnimal', disponibles, 'IdAnimal', 'Nombre');
 
-    const adopcionesDiv = document.getElementById('adopciones');
+    if (!adopcionesDiv) return;
     adopcionesDiv.innerHTML = '';
 
     if (adopciones.length === 0) {
@@ -360,22 +382,36 @@ async function registrarAdoptante(event) {
 }
 
 function limpiarCampos(){
-  document.getElementById('animalId').value = '';
-  document.getElementById('nombre').value = '';
-  document.getElementById('fnac').value = '';
-  document.getElementById('peso').value = '';
-  document.getElementById('tamano').value = '';
-  document.getElementById('color').value = ''; //todos los id's del html
-  document.getElementById('obs').value = '';
-  document.getElementById('sexo').value = 'M';
-  document.getElementById('estado').value = 'DISPONIBLE';
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  };
+  setVal('animalId', '');
+  setVal('nombre', '');
+  setVal('fnac', '');
+  setVal('peso', '');
+  setVal('tamano', '');
+  setVal('color', ''); //todos los id's del html
+  setVal('obs', '');
+  setVal('sexo', 'M');
+  setVal('estado', 'DISPONIBLE');
   actualizarDependientes();
-  document.getElementById('btnGuardar').textContent = 'Registrar Animal';
-  document.getElementById('btnCancelar').style.display = 'none';
+  const btnGuardar = document.getElementById('btnGuardar');
+  const btnCancelar = document.getElementById('btnCancelar');
+  if (btnGuardar) btnGuardar.textContent = 'Registrar Animal';
+  if (btnCancelar) btnCancelar.style.display = 'none';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('id')) {
+    history.replaceState(null, '', window.location.pathname);
+  }
 }
 
 function limpiarFiltros(){
-  ['fNombre', 'fEspecie', 'fSexo', 'fEstado', 'fJaula'].forEach(id => document.getElementById(id).value = '');
+  ['fNombre', 'fEspecie', 'fSexo', 'fEstado', 'fJaula'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
   getAnimales();
 }
 
@@ -387,6 +423,12 @@ function refrescar() {
 
 async function iniciar(){
   await cargarCatalogos();
+
+  const idEditar = new URLSearchParams(window.location.search).get('id');
+  if (idEditar && document.getElementById('animalId')) {
+    await actualizarAnimal(idEditar);
+  }
+
   refrescar();
 }
 

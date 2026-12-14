@@ -1,0 +1,64 @@
+body.adoptar {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.contenido-adoptar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.contenido-adoptar .logo {
+  width: 360px;
+  max-width: 100%;
+}
+
+.contenido-adoptar .navegacion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contenido-adoptar .navegacion .volver {
+  margin-right: auto;
+}
+
+.contenido-adoptar .navegacion img {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+
+.contenido-adoptar .navegacion a:hover {
+  transform: scale(1.08);
+}
+
+.contenido-adoptar .registrar-adopcion {
+  width: 100%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.contenido-adoptar #seccion-adopciones {
+  width: 100%;
+  background: var(--caja);
+  border: 4px solid var(--naranja-claro);
+  border-bottom: 14px solid var(--naranja);
+  border-radius: 24px;
+  box-shadow: none;
+  padding: 24px;
+  margin: 0;
+}
