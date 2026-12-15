@@ -4,6 +4,11 @@ const { pool } = require('./db');
 
 const app = express();
 app.use(express.json());
+
+app.use((req, res, next) => {
+  if (req.url.startsWith('/api/')) req.url = req.url.slice(4);
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ---------- Manejo de errores de PostgreSQL / Supabase ----------
