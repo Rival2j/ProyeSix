@@ -109,6 +109,7 @@ async function getAnimales(){
   	
   } catch (err) { 
     console.error(err);
+    animalesDiv.innerHTML = '<p class="vacio">No se pudieron cargar los animales. Revisa tu conexión e intenta de nuevo. </p>';
   }
 }
 
