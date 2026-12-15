@@ -382,6 +382,16 @@ async function registrarAdoptante(event) {
     estado: valor('aEstado')
   };
 
+  const obligatorios = ['nombre','apellidoPaterno','telefono','calle','numero','colonia','codigoPostal','ciudad','estado'];
+  if (obligatorios.some(c=> !adoptante[c])){
+    alert('Completa los campos obligatorios (no pueden ser espacios).');
+    return;
+  }
+  if (!/^[0-9+() -]{10,15}$/.test(adoptante.telefono)){
+    alert('El telefono debe ser de 15 digitos');
+    return;
+  }
+
   try {
     const res = await fetch(adoptantesURL, {
       method: 'POST',
