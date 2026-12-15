@@ -303,6 +303,17 @@ app.post('/adoptantes', async (req, res) => {
   }
 });
 
+
+app.use((req, res) => {
+  if (req.accepts(['json', 'html']) === 'html') {
+    return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+  }
+  res.status(404).json({ mensaje: 'Recurso no encontrado' });
+});
+
+
+
+
 // Servidor local (en Vercel se exporta la app sin listen)
 if (require.main === module) {
   const PUERTO = process.env.PORT || 3001;

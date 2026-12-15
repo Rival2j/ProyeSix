@@ -209,6 +209,12 @@ async function actualizarAnimal(id) {
 
   try {
     const res = await fetch(`${apiURL}/${id}`);
+    
+    if (res.status === 404) {
+        window.location.href = '/404.html?tipo=animal';
+        return;
+    }
+
     const animal = await res.json();
     if (!res.ok) throw new Error(animal.mensaje || 'Error al cargar animal');
 
