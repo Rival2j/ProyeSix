@@ -404,3 +404,32 @@ button.secundario:hover {
 }
 
 
+
+
+.pie-pagina {
+    text-align: center;
+    padding: 14px 10px 20px;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.mensaje-form {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+.mensaje-form.error {
+    display: block;
+    background: #ffe3e3;
+    color: #8a1f1f;
+    border: 1px solid #e7a8a8;
+}
+.mensaje-form.ok {
+    display: block;
+    background: #e7f7ea;
+    color: #1f6b3a;
+    border: 1px solid #a9d8b4;
+}

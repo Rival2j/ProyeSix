@@ -12,7 +12,7 @@
             
             <img src="../img/logo.png" alt="Logo del refugio" class="logo">
 
-            <section class="navegacion"> 
+            <nav class="navegacion" aria-label="Navegación principal"> 
                 <a href="menu.html" class="volver">
                 <img src="../img/img-botones/volver.png" alt="Volver al Menu">
                 </a>
@@ -30,24 +30,24 @@
                     <img src="../img/img-botones/adoptar.png" alt="Adoptar una Mascota">
                 </a>
 
-            </section>
+            </nav>
 
             
             <section class="registro-mascotas">
                     
-                <div class="formulario">
+                <form class="formulario" id="formAnimal" onsubmit="guardarAnimal(event)" novalidate>
                     <h3>Datos del animal</h3>
 
                     <input type="hidden" id="animalId">
 
                     <div class="campo">
-                        <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" maxlength="40">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" maxlength="40" required placeholder="Ej. Luna">
                     </div>
 
                     <div class="campo">
-                        <label for="especie">Especie</label>
-                        <select id="especie" onchange="actualizarDependientes()"></select>
+                        <label for="especie">Especie *</label>
+                        <select id="especie" onchange="actualizarDependientes()" required></select>
                     </div>
 
                     <div class="campo">
@@ -61,8 +61,8 @@
                     </div>
 
                     <div class="campo">
-                        <label for="sexo">Sexo</label>
-                        <select id="sexo">
+                        <label for="sexo">Sexo *</label>
+                        <select id="sexo" required>
                             <option value="M">Macho</option>
                             <option value="H">Hembra</option>
                         </select>
@@ -75,7 +75,7 @@
 
                     <div class="campo">
                         <label for="peso">Peso (kg)</label>
-                        <input type="number" id="peso" step="0.01" min="0.1" max="150">
+                        <input type="number" id="peso" step="0.01" min="0.1" max="150" placeholder="Ej. 4.50">
                     </div>
 
                     <div class="campo">
@@ -90,7 +90,7 @@
 
                     <div class="campo">
                         <label for="color">Color</label>
-                        <input type="text" id="color" maxlength="40">
+                        <input type="text" id="color" maxlength="40" placeholder="Ej. Café con blanco">
                     </div>
 
                     <div class="campo">
@@ -108,16 +108,21 @@
 
                     <div class="campo">
                         <label for="obs">Observaciones</label>
-                        <textarea id="obs" rows="2" maxlength="500"></textarea>
+                        <textarea id="obs" rows="2" maxlength="500" placeholder="Notas adicionales (opcional)"></textarea>
                     </div>
 
+                    <p id="msgAnimal" class="mensaje-form" aria-live="polite"></p>
+
                     <div class="form-buttons">
-                        <button id="btnGuardar" onclick="guardarAnimal()">Registrar Animal</button>
-                        <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">Cancelar</button>
+                        <button id="btnGuardar" type="submit">Registrar Animal</button>
+                        <button id="btnCancelar" type="button" onclick="limpiarCampos()" style="display:none">Cancelar</button>
                     </div>
-                </div>
+                </form>
             </section>
         </main>
+        <footer class="pie-pagina">
+            <p>Refugio de Mascotas</p>
+        </footer>
         <script src="app.js"></script>
     </body>
 </html>

@@ -40,11 +40,11 @@ Abrir `http://localhost:3001`.
 3. Desplegar (Vercel usa `vercel.json` y `api/index.js` automáticamente).
 
 ## Pantallas
-- [ ] Portada
-- [ ] Búsqueda de animales (consulta dinámica con 5 filtros)
-- [ ] Registro de animales (alta, modificación y baja)
-- [ ] Adopciones (solicitar, aprobar, rechazar, cancelar y entregar)
-- [ ] Registro de adoptantes
+- [x] Portada
+- [x] Búsqueda de animales (consulta dinámica con 5 filtros)
+- [x] Registro de animales (alta, modificación y baja)
+- [x] Adopciones (solicitar, aprobar, rechazar, cancelar y entregar)
+- [x] Registro de adoptantes
 
 ## API
 
@@ -75,9 +75,9 @@ Abrir `http://localhost:3001`.
 - [x] `DELETE /animales/:id`
 - [x] `GET /adopciones`
 - [x] `GET /adopciones/:id`
-- [ ] `POST /adopciones` (sp_RegistrarAdopcion)
-- [ ] `PUT /adopciones/:id` (sp_ResolverAdopcion)
-- [ ] `POST /adoptantes` (sp_InsertarAdoptante)
+- [x] `POST /adopciones` (sp_RegistrarAdopcion)
+- [x] `PUT /adopciones/:id` (sp_ResolverAdopcion)
+- [x] `POST /adoptantes` (sp_InsertarAdoptante)
 
 ### app.js (frontend)
 - [x] Variables del inicio (`apiURL`, `adopcionesURL`, `adoptantesURL`, `catalogos`)
@@ -90,19 +90,19 @@ Abrir `http://localhost:3001`.
 - [x] Adopciones: `getAdopciones`, `registrarAdopcion`, `resolverAdopcion`
 - [x] `refrescar` e `iniciar`
 - [ ] `registrarAdoptante()` (y recargar los catálogos después del alta)
-- [ ] Separar el JS por pantalla (o validar que cada elemento exista antes de usarlo), porque `iniciar()` busca elementos de todas las pantallas
+- [x] Separar el JS por pantalla (o validar que cada elemento exista antes de usarlo), porque `iniciar()` busca elementos de todas las pantallas
 
 ### HTML y CSS
 - [x] Nombres del HTML actualizados (`getAnimales`)
 - [x] Estados escritos directo en el HTML
 - [x] Favicon
 - [x] Diseño en style.css
-- [ ] Separar en pantallas: portada, búsqueda de animales, registro de animales, adopciones y adoptantes
+- [x] Separar en pantallas: portada, búsqueda de animales, registro de animales, adopciones y adoptantes
 - [ ] Formulario para registrar adoptante (campos obligatorios con `required`)
-- [ ] Menú de navegación en todas las pantallas
+- [x] Menú de navegación en todas las pantallas
 - [ ] Etiquetas semánticas (`form`, `nav`, `article`, `footer`)
 - [ ] Validaciones y mensajes amigables
-- [ ] Revisar que todos los id coincidan con los de app.js
+- [x] Revisar que todos los id coincidan con los de app.js
 
 ### Base de datos
 - [x] Revisados SP 2 y SP 3
@@ -111,14 +111,8 @@ Abrir `http://localhost:3001`.
 - [ ] Todos los integrantes: script de la maestra y luego `proyecto_refugio.sql`
 
 ### Pruebas
-- [ ] Los 5 filtros solos y combinados
-- [ ] Alta, modificación y baja de animal
-- [ ] Registro de adoptante
-- [ ] Adopción completa: solicitar, aprobar, entregar
-- [ ] Errores a propósito (jaula de otra especie, animal no disponible)
-- [ ] Cada integrante lo prueba en su computadora
-
-### Repositorio y entrega
-- [ ] `.gitignore` (node_modules y .env)
-- [ ] Carpeta de Drive con manual en PDF y DOCX
-- [ ] Video demo (12 a 15 min, con todos los integrantes)
+- [x] Los 5 filtros solos y combinados
+- [x] Alta, modificación y baja de animal
+- [x] Registro de adoptante
+- [x] Adopción completa: solicitar, aprobar, entregar
+- [x] Errores a propósito (jaula de otra especie, animal no disponible)

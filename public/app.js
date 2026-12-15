@@ -83,9 +83,9 @@ async function getAnimales(){
     }
 
     data.datos.forEach( animal =>{
-      const div = document.createElement('div');
-      div.className = 'animal';
-      div.innerHTML = `
+      const card = document.createElement('article');
+      card.className = 'animal';
+      card.innerHTML = `
 	  <h3>${sanitize(animal.Nombre)}</h3>
 	  <span class="estado ${animal.Estado.replace(/ /g, '-')}">${sanitize(animal.Estado)}</span>
                 <p><strong>Especie:</strong> ${sanitize(animal.NombreEspecie)}</p>
@@ -104,7 +104,7 @@ async function getAnimales(){
                     </button>
                 </div>
       `;
-      animalesDiv.appendChild(div);
+      animalesDiv.appendChild(card);
     });
   	
   } catch (err) { 
@@ -112,31 +112,48 @@ async function getAnimales(){
   }
 }
 
-async function guardarAnimal(){
+function mostrarMensaje(id, texto, tipo = 'error') {
+  const el = document.getElementById(id);
+  if (!el) {
+    if (texto) alert(texto);
+    return;
+  }
+  el.textContent = texto;
+  el.className = `mensaje-form ${tipo}`;
+  el.style.display = texto ? 'block' : 'none';
+}
+
+async function guardarAnimal(event){
+  if (event) event.preventDefault();
+
+  const form = document.getElementById('formAnimal');
+  if (form && !form.reportValidity()) {
+    mostrarMensaje('msgAnimal', 'Revisa los campos marcados: nombre y especie son obligatorios.', 'error');
+    return;
+  }
 
   const id = document.getElementById('animalId').value;
-
   const nombre = document.getElementById('nombre').value.trim();
   const idEspecie = parseInt(document.getElementById('especie').value);
 
   if (!nombre || isNaN(idEspecie)) {
-    alert("El nombre y la especie son obligatorios.");
+    mostrarMensaje('msgAnimal', 'El nombre y la especie son obligatorios.', 'error');
     return;
   }
 
-const animal = {
-  nombre,
-  especie: idEspecie,
-  raza: document.getElementById('raza').value || null,
-  jaula: document.getElementById('jaula').value || null,
-  sexo: document.getElementById('sexo').value,
-  fechaNacimiento: document.getElementById('fnac').value || null,
-  pesoKg: document.getElementById('peso').value || null,
-  tamano: document.getElementById('tamano').value || null,
-  color: document.getElementById('color').value.trim() || null,
-  estado: document.getElementById('estado').value,
-  observaciones: document.getElementById('obs').value.trim() || null
-};
+  const animal = {
+    nombre,
+    especie: idEspecie,
+    raza: document.getElementById('raza').value || null,
+    jaula: document.getElementById('jaula').value || null,
+    sexo: document.getElementById('sexo').value,
+    fechaNacimiento: document.getElementById('fnac').value || null,
+    pesoKg: document.getElementById('peso').value || null,
+    tamano: document.getElementById('tamano').value || null,
+    color: document.getElementById('color').value.trim() || null,
+    estado: document.getElementById('estado').value,
+    observaciones: document.getElementById('obs').value.trim() || null
+  };
 
   try {
     const res = await fetch(id ? `${apiURL}/${id}` : apiURL, {
@@ -147,15 +164,16 @@ const animal = {
 
     const data = await res.json();
 
-    alert(data.mensaje || "Animal guardado correctamente");
-
     if (res.ok) {
       limpiarCampos();
+      mostrarMensaje('msgAnimal', data.mensaje || 'Animal guardado correctamente.', 'ok');
       refrescar();
+    } else {
+      mostrarMensaje('msgAnimal', data.mensaje || 'No se pudo guardar el animal.', 'error');
     }
 
   } catch (error) {
-    alert("Error al guardar animal");
+    mostrarMensaje('msgAnimal', 'Error de conexión al guardar el animal. Intenta de nuevo.', 'error');
     console.error(error);
   }
 }
@@ -248,8 +266,8 @@ async function getAdopciones() {
     }
 
     adopciones.forEach(adopcion => {
-      const div = document.createElement('div');
-      div.className = 'adopcion';
+      const card = document.createElement('article');
+      card.className = 'adopcion';
 
       const activa = adopcion.EstadoAdopcion === 'SOLICITADA' || adopcion.EstadoAdopcion === 'APROBADA';
       const botones = !activa ? '' : `
@@ -261,7 +279,7 @@ async function getAdopciones() {
                     <button class="delete" onclick="resolverAdopcion(${adopcion.IdAdopcion}, 'CANCELADA')">Cancelar</button>
                 </div>`;
 
-      div.innerHTML = `
+      card.innerHTML = `
                 <h3>${sanitize(adopcion.Animal)}</h3>
                 <span class="estado ${sanitize(adopcion.EstadoAdopcion)}">${sanitize(adopcion.EstadoAdopcion)}</span>
                 <p><strong>Adoptante:</strong> ${sanitize(adopcion.Adoptante)}</p>
@@ -270,7 +288,7 @@ async function getAdopciones() {
                 ${botones}
             `;
 
-      adopcionesDiv.appendChild(div);
+      adopcionesDiv.appendChild(card);
     });
 
   } catch (error) {
@@ -400,6 +418,7 @@ function limpiarCampos(){
   const btnCancelar = document.getElementById('btnCancelar');
   if (btnGuardar) btnGuardar.textContent = 'Registrar Animal';
   if (btnCancelar) btnCancelar.style.display = 'none';
+  mostrarMensaje('msgAnimal', '', 'ok');
 
   const params = new URLSearchParams(window.location.search);
   if (params.has('id')) {
